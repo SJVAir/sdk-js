@@ -1,18 +1,44 @@
 # Deferred work
 
 The register of SDK work that has been decided or proposed but not done yet.
-Each entry says why it was deferred and what triggers revisiting it. Items leave
-this file only by being done or explicitly dropped by the user (moved to
-"Dropped", with a reason).
+Each entry says when and why it was deferred, and what should trigger revisiting
+it. Add an entry in the same change that defers something. Items leave this file
+only by being done, or dropped by the user (moved to "Dropped", with a reason).
+Search it for due triggers before starting work.
 
-## Before 5.0.0 final
+Some entries were kept in data-dashboard's `DEFERRED.md` and moved here on
+2026-12-14.
 
-None open.
+## Do first
+
+Both were waiting for the dashboard's launch, which was on 2026-11-25.
+
+- **Checks on pull requests.** _Raised 2026-11-07 and 2026-11-15 by the user._
+  The only workflow publishes a tag, so a PR shows no checks and everything
+  depends on a local run.
+  - **Possible now, without changing a test:** `deno fmt --check`, `deno lint`,
+    `deno check mod.ts`, `deno publish --dry-run`, and the 19 test files that
+    don't import `$testing`. Those need no server and no test variables (253
+    tests in about a second, 2026-12-14). `docs/working-notes.md` has the
+    command.
+  - **Later:** the other 22 files. They need a running sjvair.com or the
+    `TEST_*` variables, and the account test also needs a real phone and a code
+    typed at a prompt. Redo them with a stubbed fetch and captured fixtures
+    (`lib/http/fetch_stub_test_utils.ts`), and keep the live steps as an opt-in
+    layer.
+
+  **Revisit now** for the first part. **Revisit** the second part when a test
+  hits a shared server by mistake, or a change ships without a local run.
+
+- **The open-day tests still skip the live site.** _Deferred 2026-11-09 (#59)._
+  `lib/monitors/mod_test.ts` and `lib/regions/mod_test.ts` pass
+  `ignore: isRemote`, because production didn't serve those endpoints yet. It
+  does now. Remove it, with the comment above `isRemote`, then run both files
+  with `TEST_REMOTE=1`.
 
 ## Breaking changes (next major version)
 
-None open. (Exact entry bounds by default shipped in 5.0.0-beta.2; see
-`docs/superpowers/specs/2026-11-04-exact-entry-bounds-design.md`.)
+None open.
 
 ## Not wrapped yet
 
@@ -24,6 +50,61 @@ None open. (Exact entry bounds by default shipped in 5.0.0-beta.2; see
 
   **Revisit when** an app needs past spray notices (e.g. a map or chart of
   notices older than the active window).
+
+- **CDPR codes in the pesticide map functions.** _Deferred 2026-11-16 by the
+  user (5.0.0-beta.12 and 13)._ `getActivePesticideNotices`,
+  `getPesticideSections` and `getPesticideTownships` filter by id
+  (`chemical_id`, `product_id`, `commodity_id`) and `aerial_ground`. They leave
+  out the server's CDPR-code `chemical`, `product` and `commodity`, and
+  SprayDays' `method`. Nothing needs them, and adding them later isn't a
+  breaking change.
+
+  **Revisit when** an app needs to filter by CDPR code, such as a Pesticides
+  explorer built on the SDK.
+
+## Behavior
+
+- **Responses aren't checked against their schemas.** _Deferred 2026-10-19._ SDK
+  calls return the server's data as it comes. That's how an outdated
+  `airAlertSchema` went unnoticed after the server dropped two fields. Checking
+  would change how every call behaves.
+
+  **Revisit when** a wrong type from the server causes a bug in an app, or at
+  the next major version.
+
+- **Subscription levels are incomplete.** _Noted 2026-10-19._
+  `monitorSubscriptionSchema.level` starts at `unhealthy_sensitive`, but the
+  server also accepts `good` and `moderate` (and treats both as Moderate).
+
+  **Revisit with** the SDK work for the dashboard's alert rules.
+
+- **A `Content-Type` with a charset isn't recognized.** _Deferred 2026-10-28._
+  `parseBody` (`lib/http/requests.ts`) compares the whole header, so
+  `application/json; charset=utf-8` fails to parse. SJVAir's server doesn't send
+  one.
+
+  **Revisit if** the server, or a proxy in front of it, adds a charset.
+
+- **Ask the user before the API starts redirecting writes, or an app is served
+  from another origin than the API.** _Noted 2026-10-21._ How the SDK sends its
+  CSRF header needs a review first.
+
+## Packaging and docs
+
+- **A `LICENSE` file.** _Found 2026-12-14 (a dashboard license check has made an
+  exception for it since 2026-10-26)._ `deno.json` says MIT, but the package has
+  no license text, so apps that list their third-party licenses have none to
+  show for it.
+
+  **Revisit with** the next release.
+
+- **`deno doc --lint` errors.** _Noted 2026-11-04; recounted 2026-12-14._ It
+  reports 411 on `mod.ts` (Deno 2.9.7): 366 public types that refer to something
+  not exported, mostly their Zod schemas, and 45 missing comments. Publishing
+  isn't blocked.
+
+  **Revisit if** the generated docs on JSR matter to someone, or `deno publish`
+  starts to require it.
 
 ## Small follow-ups
 
@@ -73,22 +154,21 @@ any time.
   the user (sjvair.com #308 keeps one `county` per `regions/places/search/`
   row)._ A region that straddles counties names only one. When the server adds a
   `counties` list, `regionPlaceMatchSchema` and `RegionPlaceMatch` follow.
-  Tracked in data-dashboard DEFERRED.md under the same title.
+  sjvair.com owns the server half.
 
   **Revisit when** sjvair.com adds `counties` to place search rows.
 
-- **Tests that run in CI.** _Raised 2026-11-07 by the user._ Most tests need a
-  locally running sjvair.com, and the account test also needs a real phone and a
-  code typed at a prompt, so sdk-js has no PR CI (only the tag publish workflow)
-  and every check is a local run. Redo them so CI can run them without a server
-  or user input: stubbed fetch with captured fixtures (the pattern
-  `lib/http/fetch_stub_test_utils.ts` and the pesticides, regions and meta tests
-  already use), keeping live-server steps as an opt-in layer. Deferred because
-  it touches every module's tests and isn't blocking the dashboard work.
+- **Two leftovers from the session sign-in types.** _Deferred 2026-10-27
+  (review)._ Bare `b.api_token;` statements exist only to hold a
+  `@ts-expect-error`. A caller that passes a value typed as `UpdateUserForm` or
+  `ChangePasswordConfig` now gets the union return type. No app does.
 
-  **Revisit when** the dashboard launch is out (after the sjvair.com production
-  deploy; retargeted from 5.0.0 final by the user, 2026-11-25), or the next time
-  a test hits a shared stack by mistake or a change ships without a local run.
+  **Revisit if** a caller like that appears.
+
+- **The `dev` task in `deno.json` runs a `main.ts` that doesn't exist.** _Found
+  2026-12-14._
+
+  **Revisit with** the next change to `deno.json`.
 
 ## Dropped
 
