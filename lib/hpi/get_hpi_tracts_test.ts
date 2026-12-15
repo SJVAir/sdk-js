@@ -54,7 +54,7 @@ Deno.test("getHPITracts returns every page's rows", async () => {
   try {
     const rows = await getHPITracts();
     assertEquals(rows.length, 2);
-    assertEquals(rows, page.data);
+    assertEquals<unknown>(rows, page.data);
     assertEquals(stub.calls.length, 2);
   } finally {
     stub.restore();
