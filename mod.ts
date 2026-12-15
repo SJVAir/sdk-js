@@ -108,6 +108,7 @@ export * from "./lib/hms/types.ts";
 export type { HMSBaseQuery, HMSDateQuery } from "./lib/hms/query.ts";
 export * from "./lib/hms/smoke/mod.ts";
 export * from "./lib/hms/fire/mod.ts";
+export * from "./lib/hpi/mod.ts";
 export * from "./lib/meta/mod.ts";
 export * from "./lib/monitors/mod.ts";
 export * from "./lib/pesticides/mod.ts";

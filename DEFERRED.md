@@ -62,6 +62,20 @@ None open.
   **Revisit when** an app needs to filter by CDPR code, such as a Pesticides
   explorer built on the SDK.
 
+- **HPI list filters beyond the overall score.** _Deferred 2026-12-15._
+  `getHPITracts` takes region scoping, the score and percentile ranges, the
+  quartile and the least-healthy flag. It leaves out the server's `exact`, `lt`
+  and `gt` comparisons on `hpi` and `hpi_p`, and the range filters on the
+  policy-area and indicator percentiles (`economic_p`, `education_p`,
+  `social_p`, `transportation_p`, `neighborhood_p`, `housing_p`,
+  `clean_enviro_p`, `insurance_p`, `pm25_p`, `ozone_p`, `dieselpm_p`), as
+  sjvair.com's `HPI3Filter` declares them (camp/api/v2/hpi/filters.py, #365).
+  The dashboard needs only region scoping and the overall score, percentile and
+  least-healthy filters, and adding the rest later isn't a breaking change.
+
+  **Revisit when** a caller needs to filter tracts by another percentile or by
+  an exact or strict comparison.
+
 ## Behavior
 
 - **Responses aren't checked against their schemas.** _Deferred 2026-10-19._ SDK
