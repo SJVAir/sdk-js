@@ -16,6 +16,8 @@ widget. The server is sjvair.com.
   by hand all publish to JSR. One yes never carries over to the next, even later
   in the same session or as the natural next step of a task. Stop, ask, and
   wait.
+- **No PR just for a version bump.** The bump goes in the PR that carries the
+  work, or on the release branch (`release/x.y.z`).
 - **Work on a branch, and merge only through a GitHub PR with the user's
   explicit yes.** PRs have no CI, so run the checks below first and say what you
   ran.
