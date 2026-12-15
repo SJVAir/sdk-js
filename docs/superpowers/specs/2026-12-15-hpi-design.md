@@ -61,3 +61,13 @@ and any dataset id, so `hpi` in the catalog needs no SDK change.
 `release/5.2.0` from `main`; the feature PR goes into it; the bump and
 `CHANGELOG.md` go in a `chore: Release 5.2.0` commit on that branch. The tag and
 publish need the user's yes, after the server endpoints are live in production.
+
+## Spec 2 additions (2026-12-15)
+
+- The meta gains two keys from the server: `outline` (a `Scale` with one level,
+  `least-healthy`, for outlining the least healthy 25% of tracts) and
+  `texts.no_score_label`. `HPIMeta` exposes `outline`.
+- `fields` and `scales` are `z.record(z.string(), ...)`, so the server can add a
+  field without breaking parsing. `HPI_FIELDS` and `HPIField` are unchanged, and
+  the fixture's keys are still tested to equal `HPI_FIELDS`. `groups` still
+  lists fields as `HPIField`.
