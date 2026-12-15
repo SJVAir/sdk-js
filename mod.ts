@@ -100,7 +100,6 @@
 export * from "./lib/account/mod.ts";
 export * from "./lib/calenviroscreen/mod.ts";
 export * from "./lib/calheatscore/mod.ts";
-export * from "./lib/hpi/mod.ts";
 export * from "./lib/collocation_sites/mod.ts";
 export * from "$datetime";
 export * from "./lib/forecasts/mod.ts";
@@ -108,6 +107,7 @@ export * from "./lib/hms/get_hms_meta.ts";
 export * from "./lib/hms/types.ts";
 export type { HMSBaseQuery, HMSDateQuery } from "./lib/hms/query.ts";
 export * from "./lib/hms/smoke/mod.ts";
+export * from "./lib/hpi/mod.ts";
 export * from "./lib/hms/fire/mod.ts";
 export * from "./lib/meta/mod.ts";
 export * from "./lib/monitors/mod.ts";
