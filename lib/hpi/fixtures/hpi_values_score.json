@@ -1,0 +1,23 @@
+{
+  "data": {
+    "field": "hpi-score",
+    "tracts": {
+      "06019000101": {
+        "name": "Census Tract 1.01, Fresno County",
+        "value": 0.4231,
+        "percentile": 0.35,
+        "scored": true,
+        "quartile": 2,
+        "least_healthy": false
+      },
+      "06019000200": {
+        "name": "Census Tract 2, Fresno County",
+        "value": null,
+        "percentile": null,
+        "scored": false,
+        "quartile": null,
+        "least_healthy": null
+      }
+    }
+  }
+}
