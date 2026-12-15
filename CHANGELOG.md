@@ -1,6 +1,6 @@
 # Changelog
 
-## 5.1.0 (unreleased)
+## 5.1.0 (2026-12-15)
 
 Needs a server running the sjvair.com weather-stations change; additive, no code
 changes needed to upgrade from 5.0.
