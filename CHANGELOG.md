@@ -5,6 +5,9 @@
 Needs a server running the sjvair.com Healthy Places Index endpoints; additive,
 no code changes needed to upgrade from 5.1.
 
+Betas: **5.2.0-beta.1** (2026-12-15): everything below (#76). It needs a server
+running sjvair.com#370 until that reaches production.
+
 ### Added
 
 - `@sjvair/sdk/hpi`: the Healthy Places Index by census tract, with
