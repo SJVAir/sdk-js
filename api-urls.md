@@ -64,6 +64,17 @@ Tract scores by version, for the tracts in a region or one tract
 - [x] `/api/2.0/calenviroscreen/5.0/` (`?region_id=&within_mode=`)
 - [x] `/api/2.0/calenviroscreen/5.0/<tract>/`
 
+## HPI
+
+Healthy Places Index by census tract: one field's values for every tract, or
+tract records
+
+- [x] `/api/2.0/hpi/3.0/meta/`
+- [x] `/api/2.0/hpi/3.0/values/` (`?field=`)
+- [x] `/api/2.0/hpi/3.0/` (`?year=`, `?region_id=&within_mode=`, score ranges,
+      quartile)
+- [x] `/api/2.0/hpi/3.0/<tract>/` (`?year=`)
+
 ## Emissions
 
 - [ ] `/api/2.0/emissions/` (and everything under it: facilities, dairies,

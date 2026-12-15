@@ -100,6 +100,7 @@
 export * from "./lib/account/mod.ts";
 export * from "./lib/calenviroscreen/mod.ts";
 export * from "./lib/calheatscore/mod.ts";
+export * from "./lib/hpi/mod.ts";
 export * from "./lib/collocation_sites/mod.ts";
 export * from "$datetime";
 export * from "./lib/forecasts/mod.ts";
