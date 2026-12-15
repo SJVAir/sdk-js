@@ -3990,7 +3990,7 @@
         {
           "key": "least-healthy",
           "label": "Least healthy 25% of California tracts",
-          "color": "#7a0177",
+          "color": "#dd3497",
           "tier": null,
           "description": "",
           "guidance": "",
