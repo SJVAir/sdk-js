@@ -1,5 +1,5 @@
 import { setOrigin } from "$http";
-import { getSimpleValidationTest } from "$testing";
+import { getSimpleValidationTest, isUnavailable } from "$testing";
 import { getHPIMeta } from "./get_hpi_meta.ts";
 import { getHPITract } from "./get_hpi_tract.ts";
 import { getHPITracts } from "./get_hpi_tracts.ts";
@@ -22,23 +22,37 @@ Deno.test({
     const skip = (what: string) =>
       console.warn(`No HPI ${what} on this server. Skipping validation.`);
 
-    await t.step("GET hpi/3.0/meta", async () => {
-      validateMeta(await getHPIMeta());
-    });
-    await t.step("GET hpi/3.0/values", async () => {
-      const values = await getHPIValues("hpi-score");
-      if (Object.keys(values.tracts).length === 0) return skip("values");
-      validateValues(values);
-    });
-    await t.step("GET hpi/3.0/", async () => {
-      const tracts = await getHPITracts();
-      if (tracts.length === 0) return skip("tracts");
-      validateTract(tracts);
-    });
-    await t.step("GET hpi/3.0/<tract>", async () => {
-      const [first] = await getHPITracts();
-      if (!first) return skip("tracts");
-      validateTract(await getHPITract(first.tract));
-    });
+    let tracts: Awaited<ReturnType<typeof getHPITracts>> = [];
+    const live = async (fn: () => Promise<void>) => {
+      try {
+        await fn();
+      } catch (error) {
+        if (!isUnavailable(error)) throw error;
+        console.warn("hpi/3.0/ unavailable on this server; skipping.");
+      }
+    };
+
+    await t.step("GET hpi/3.0/meta", () =>
+      live(async () => {
+        validateMeta(await getHPIMeta());
+      }));
+    await t.step("GET hpi/3.0/values", () =>
+      live(async () => {
+        const values = await getHPIValues("hpi-score");
+        if (Object.keys(values.tracts).length === 0) return skip("values");
+        validateValues(values);
+      }));
+    await t.step("GET hpi/3.0/", () =>
+      live(async () => {
+        tracts = await getHPITracts();
+        if (tracts.length === 0) return skip("tracts");
+        validateTract(tracts);
+      }));
+    await t.step("GET hpi/3.0/<tract>", () =>
+      live(async () => {
+        const [first] = tracts;
+        if (!first) return skip("tracts");
+        validateTract(await getHPITract(first.tract));
+      }));
   },
 });
