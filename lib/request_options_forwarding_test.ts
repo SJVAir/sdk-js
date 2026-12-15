@@ -197,6 +197,10 @@ const rows: Array<[string, (options: RequestOptions) => Promise<unknown>]> = [
     "getMonitors (at)",
     (o) => getMonitors("pm25", { timestamp: "2025-01-01" }, o),
   ],
+  [
+    "getMonitors (dataset)",
+    (o) => getMonitors("temperature", { dataset: "weather" }, o),
+  ],
   ["getMonitorsList", (o) => getMonitorsList(o)],
   ["getMonitorsMeta", (o) => getMonitorsMeta(o)],
   ["getChemicalDetails", (o) => getChemicalDetails("c", o)],
