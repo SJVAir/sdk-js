@@ -88,7 +88,7 @@ archives
 - [x] `/api/2.0/monitors/` (`?dataset=`, `?region=`)
 - [x] `/api/2.0/monitors/<entry_type>/at/`
 - [x] `/api/2.0/monitors/<entry_type>/closest/`
-- [x] `/api/2.0/monitors/<entry_type>/current/`
+- [x] `/api/2.0/monitors/<entry_type>/current/` (`?dataset=`)
 - [x] `/api/2.0/monitors/<entry_type>/summaries/hourly/` (`?type=`)
 - [x] `/api/2.0/monitors/<entry_type>/summaries/daily/` (`?type=`)
 - [x] `/api/2.0/monitors/<entry_type>/summaries/daily/open/` (`?type=`)
@@ -120,6 +120,7 @@ archives
 - [x] `/api/2.0/monitors/<monitor_id>/summaries/<entry_type>/seasonal/<int:year>/`
 - [x] `/api/2.0/monitors/<monitor_id>/summaries/<entry_type>/yearly/`
 - [x] `/api/2.0/monitors/meta/`
+- [x] `/api/2.0/monitors/weather/meta/`
 - [x] `/api/2.0/monitors/weather/place/`
 
 ## Meta

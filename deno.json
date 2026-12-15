@@ -1,6 +1,6 @@
 {
   "name": "@sjvair/sdk",
-  "version": "5.0.0",
+  "version": "5.1.0",
   "license": "MIT",
   "exclude": [".worktrees/"],
   "tasks": {
@@ -89,6 +89,7 @@
     "./monitors/get_monitors": "./lib/monitors/get_monitors.ts",
     "./monitors/get_monitors_list": "./lib/monitors/get_monitors_list.ts",
     "./monitors/get_monitors_meta": "./lib/monitors/get_monitors_meta.ts",
+    "./monitors/get_weather_meta": "./lib/monitors/get_weather_meta.ts",
     "./monitors/types": "./lib/monitors/types.ts",
     "./open-days": "./lib/open_days.ts",
     "./pesticides": "./lib/pesticides/mod.ts",

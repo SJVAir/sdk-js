@@ -1,5 +1,19 @@
 # Changelog
 
+## 5.1.0 (2026-12-15)
+
+Needs a server running the sjvair.com weather-stations change; additive, no code
+changes needed to upgrade from 5.0.
+
+### Added
+
+- `getMonitors(entryType, { dataset })`: with `"weather"`, lists CIMIS weather
+  stations with their latest reading (`current/<entry_type>/?dataset=`). New
+  `MonitorsCurrentOptions`; `MonitorsAtOptions` gains `dataset?: never`.
+- `getWeatherMeta()` (`monitors/weather/meta/`): the weather colour scales
+  (temperature, humidity, dew point, wind speed, precipitation as a day's total)
+  and notes, with the types `WeatherMeta` and `WeatherNote`.
+
 ## 5.0.0 (2026-11-25)
 
 5.0.0 wraps the sjvair.com release on sjvair.com `develop`. It needs a server

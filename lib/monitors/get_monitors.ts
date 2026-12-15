@@ -48,6 +48,10 @@
  * const historical = await getMonitors("pm25", { timestamp: "2024-01-01T00:00:00Z" });
  * console.log(historical);
  * // Prints an array shaped the same as above, reflecting the monitors' data as of the given timestamp
+ *
+ * const stations = await getMonitors("temperature", { dataset: "weather" });
+ * console.log(stations);
+ * // Prints CIMIS weather stations shaped as above
  * ```
  *
  * @module
@@ -70,6 +74,9 @@ export type MonitorBoundingBox = [
  * The configuration options for fetching monitors as of a historical point in time
  */
 export interface MonitorsAtOptions {
+  /** `at/` takes no dataset */
+  dataset?: never;
+
   /** The historical point in time to fetch monitor data as of */
   timestamp: Date | number | string;
 
@@ -81,24 +88,49 @@ export interface MonitorsAtOptions {
 }
 
 /**
+ * The configuration options for fetching monitors as of now
+ */
+export interface MonitorsCurrentOptions {
+  /**
+   * Which dataset to list: `"weather"` lists CIMIS weather stations;
+   * `"air-quality"` is the default. An unknown dataset rejects with a 400. A
+   * blank string is treated as absent (sends no parameter), as in
+   * `getMonitorsList`.
+   */
+  dataset?: string;
+
+  /** Only for `at/` */
+  timestamp?: never;
+
+  /** Only for `at/` */
+  region?: never;
+
+  /** Only for `at/` */
+  bbox?: never;
+}
+
+/**
  * Fetches monitors with a "latest" entry, either as of now or as of a historical point in time.
  *
  * @param entryType The type of entry to include in the "latest" field
- * @param options When provided, fetches monitor data as of a historical `timestamp`, optionally
- * scoped to a `region` or `bbox`. When omitted, fetches monitor data as of now.
+ * @param options With a `timestamp`, fetches monitor data as of that historical point in time,
+ * optionally scoped to a `region` or `bbox`. Otherwise fetches monitor data as of now, optionally
+ * for one `dataset` (e.g. `"weather"`).
  * @param requestOptions Optional per-request options: an AbortSignal and extra fetch init.
  *
  * @returns An array containing all monitors matching the given criteria, with a "latest" entry.
  */
 export async function getMonitors<T extends MonitorEntryType>(
   entryType: T,
-  options?: MonitorsAtOptions,
+  options?: MonitorsAtOptions | MonitorsCurrentOptions,
   requestOptions?: RequestOptions,
 ): Promise<Array<MonitorLatestType<T>>> {
-  if (!options) {
-    return await jsonCall<Array<MonitorLatestType<T>>>(
-      { url: `monitors/${entryType}/current`, options: requestOptions },
-    );
+  if (options?.timestamp === undefined) {
+    return await jsonCall<Array<MonitorLatestType<T>>>({
+      url: `monitors/${entryType}/current`,
+      searchParams: options?.dataset ? { dataset: options.dataset } : undefined,
+      options: requestOptions,
+    });
   }
 
   const searchParams: Record<string, string | Array<string>> = {

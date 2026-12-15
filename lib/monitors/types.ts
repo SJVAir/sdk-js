@@ -34,6 +34,8 @@ import type {
   sjvairMonitorDeviceMetaSchema,
   sjvairMonitorEntryMetaSchema,
   sjvairMonitorsMetaSchema,
+  weatherMetaSchema,
+  weatherNoteSchema,
   weatherStationSchema,
   weatherStationsForPlaceSchema,
 } from "./schemas/mod.ts";
@@ -233,3 +235,9 @@ export type MonitorAlertCurrent = zinfer<typeof monitorAlertCurrentSchema>;
 export type MonitorAlertCurrentRecord = zinfer<
   typeof monitorAlertCurrentRecordSchema
 >;
+
+/** A note shown under the scales it `applies_to` */
+export type WeatherNote = zinfer<typeof weatherNoteSchema>;
+
+/** The metadata returned from monitors/weather/meta */
+export type WeatherMeta = zinfer<typeof weatherMetaSchema>;

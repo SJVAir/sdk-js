@@ -42,6 +42,7 @@ import {
   getMonitorEntriesExportJSON,
 } from "./get_monitor_entries_export.ts";
 import { getMonitorsMeta } from "./get_monitors_meta.ts";
+import { getWeatherMeta } from "./get_weather_meta.ts";
 import {
   sjvairEntryMetaSchema,
   sjvairMonitorEntryMetaSchema,
@@ -70,6 +71,7 @@ import {
   monitorEntryTypeSchema,
   monitorSoilTemperatureEntrySchema,
   monitorWithSummariesSchema,
+  weatherMetaSchema,
   weatherStationsForPlaceSchema,
 } from "./schemas/mod.ts";
 import { getWeatherStationsForPlace } from "./get_weather_stations_for_place.ts";
@@ -98,8 +100,10 @@ import monitorsMetaFixture from "./fixtures/monitors_meta.json" with {
 // their `ignore: isRemote` so they run against the live API too.
 const isRemote = Deno.env.has("TEST_REMOTE");
 
+// TEST_ORIGIN points the local run at another server, e.g. one running a
+// sjvair.com feature branch on a different port.
 if (!isRemote) {
-  setOrigin("http://127.0.0.1:8000");
+  setOrigin(Deno.env.get("TEST_ORIGIN") ?? "http://127.0.0.1:8000");
 }
 
 const primaryPollutants: Array<MonitorEntryType> = ["pm25", "o3"];
@@ -119,6 +123,16 @@ const validateMonitorSummary = getSimpleValidationTest(
 const validateMonitorWithSummaries = getSimpleValidationTest(
   monitorWithSummariesSchema,
 );
+const validateWeatherMeta = getSimpleValidationTest(weatherMetaSchema);
+
+const weatherEntryTypes = [
+  "temperature",
+  "humidity",
+  "dewpoint",
+  "windspeed",
+  "winddirection",
+  "precipitation",
+] as const;
 
 Deno.test({
   name: "Module: Monitors Endpoints",
@@ -196,6 +210,65 @@ Deno.test({
 
     await t.step("GET  monitors/?dataset=air-quality", async () => {
       validateMonitorData(await getMonitorsList({ dataset: "air-quality" }));
+    });
+
+    for (const entryType of weatherEntryTypes) {
+      await t.step(
+        `GET  monitors/${entryType}/current/?dataset=weather`,
+        async () => {
+          const rows = await getMonitors(entryType, { dataset: "weather" });
+          validateMonitorLatest(rows);
+          if (!rows.length) {
+            console.warn(`no CIMIS ${entryType} readings (local data gap)`);
+          }
+          for (const row of rows) {
+            assertEquals(row.type, "cimis");
+            assertEquals(row.latest.entry_type, entryType);
+          }
+        },
+      );
+    }
+
+    await t.step("GET  monitors/pm25/current/?dataset=weather", async () => {
+      const rows = await getMonitors("pm25", { dataset: "weather" });
+      validateMonitorLatest(rows);
+      for (const row of rows) {
+        assertEquals(row.type, "cimis");
+      }
+    });
+
+    await t.step("GET  monitors/pm25/current/?dataset=bogus", async () => {
+      const error = await assertRejects(() =>
+        getMonitors("pm25", { dataset: "bogus" })
+      );
+      const cause = (error as Error).cause as { result: { status: number } };
+      assertEquals(cause.result.status, 400);
+    });
+
+    await t.step("GET  monitors/weather/meta/", async () => {
+      const meta = await getWeatherMeta();
+      validateWeatherMeta(meta);
+      const ids = [
+        "temperature",
+        "humidity",
+        "dewpoint",
+        "windspeed",
+        "precipitation",
+      ];
+      assertEquals(Object.keys(meta.scales).sort(), [...ids].sort());
+      for (const scale of Object.values(meta.scales)) {
+        const levels = scale.levels;
+        for (let i = 0; i < levels.length - 1; i++) {
+          assertEquals(levels[i].max, levels[i + 1].min, scale.id);
+        }
+        const keys = levels.map((l) => l.key);
+        assertEquals(new Set(keys).size, keys.length, scale.id);
+      }
+      assertEquals(meta.notes.siting.applies_to, [
+        "temperature",
+        "humidity",
+        "dewpoint",
+      ]);
     });
 
     await t.step("GET  monitors/ (vozbox monitor type)", async () => {
@@ -569,6 +642,27 @@ Deno.test({
         validateMonitorWithSummaries(monitors);
         for (const monitor of monitors) {
           assertEquals(monitor.type, "purpleair");
+        }
+      },
+    });
+
+    await t.step({
+      name: "GET  monitors/precipitation/summaries/daily/open/ (cimis)",
+      ignore: isRemote,
+      fn: async () => {
+        const monitors = await getMonitorSummariesBulkDailyOpen({
+          entryType: "precipitation",
+          type: "cimis",
+        });
+        if (!monitors.length) {
+          console.warn("No CIMIS open-day rows (local data gap)");
+        }
+        validateMonitorWithSummaries(monitors);
+        for (const monitor of monitors) {
+          assertEquals(monitor.type, "cimis");
+          for (const row of monitor.summaries) {
+            assertEquals(typeof row.sum, "number");
+          }
         }
       },
     });
