@@ -67,7 +67,8 @@ publish need the user's yes, after the server endpoints are live in production.
 - The meta gains two keys from the server: `outline` (a `Scale` with one level,
   `least-healthy`, for outlining the least healthy 25% of tracts) and
   `texts.no_score_label`. `HPIMeta` exposes `outline`.
-- `fields` and `scales` are `z.record(z.string(), ...)`, so the server can add a
-  field without breaking parsing. `HPI_FIELDS` and `HPIField` are unchanged, and
-  the fixture's keys are still tested to equal `HPI_FIELDS`. `groups` still
-  lists fields as `HPIField`.
+- Group ids (`groups[].entry_types`, `entry_type`), the `fields` and `scales`
+  keys and the values response's `field` are plain strings, so the server can
+  add a field without breaking parsing. `HPI_FIELDS` and `HPIField` are
+  unchanged and still type the function parameters, and the fixture's keys are
+  still tested to equal `HPI_FIELDS`.
