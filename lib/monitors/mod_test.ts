@@ -255,7 +255,7 @@ Deno.test({
         "windspeed",
         "precipitation",
       ];
-      assertEquals(Object.keys(meta.scales), ids);
+      assertEquals(Object.keys(meta.scales).sort(), [...ids].sort());
       for (const scale of Object.values(meta.scales)) {
         const levels = scale.levels;
         for (let i = 0; i < levels.length - 1; i++) {

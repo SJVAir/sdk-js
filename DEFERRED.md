@@ -18,7 +18,7 @@ Both were waiting for the dashboard's launch, which was on 2026-11-25.
   depends on a local run.
   - **Possible now, without changing a test:** `deno fmt --check`, `deno lint`,
     `deno check mod.ts`, `deno publish --dry-run`, and the 21 test files that
-    don't import `$testing`. Those need no server and no test variables (262
+    don't import `$testing`. Those need no server and no test variables (261
     tests in about a second, 2026-12-14). `docs/working-notes.md` has the
     command.
   - **Later:** the other 22 files. They need a running sjvair.com or the

@@ -36,7 +36,8 @@ something would catch the next person too.
   `101.0` into `101`.
 - **A fixture built from a spec holds the builder's wording.** Recapture it once
   the server runs the change. `jq --indent 2 .` keeps `1.0` as sent, and the
-  diff then shows only the descriptions and source links.
+  diff then shows only the descriptions and source links. A recapture can also
+  reorder keys, so compare with `jq -S`.
 
 ## Checking the server's shape
 

@@ -50,6 +50,7 @@
  * // Prints an array shaped the same as above, reflecting the monitors' data as of the given timestamp
  *
  * const stations = await getMonitors("temperature", { dataset: "weather" });
+ * console.log(stations);
  * // Prints CIMIS weather stations shaped as above
  * ```
  *

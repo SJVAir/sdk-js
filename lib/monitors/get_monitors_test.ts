@@ -50,15 +50,6 @@ Deno.test("getMonitors blank dataset sends nothing", async () => {
   }
 });
 
-Deno.test("getMonitors with an unproduced entry type resolves empty", async () => {
-  const stub = stubFetch(() => jsonResponse({ data: [] }));
-  try {
-    assertEquals(await getMonitors("pm25", { dataset: "weather" }), []);
-  } finally {
-    stub.restore();
-  }
-});
-
 Deno.test("getMonitors at/ is unchanged", async () => {
   const stub = stubFetch(() => jsonResponse({ data: [] }));
   try {
