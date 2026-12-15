@@ -655,6 +655,7 @@
       },
       "not_scored": "HPI doesn't score this tract: it has fewer than 1,500 residents, or half or more live in group quarters such as dorms, nursing homes or prisons.",
       "not_covered": "No Healthy Places Index data for this tract.",
+      "no_score_label": "No HPI score",
       "no_value": "HPI has no value for this here.",
       "estimates": "Healthy Places Index values are estimates, mostly for 2015 to 2019. They aren't SJVAir measurements."
     },
@@ -3970,6 +3971,35 @@
           }
         ]
       }
+    },
+    "outline": {
+      "id": "hpi-outline",
+      "label": "Least healthy 25% of California tracts",
+      "units": "",
+      "kind": "category",
+      "source": {
+        "name": "California Healthy Places Index 3.0 (Public Health Alliance of Southern California)",
+        "url": "https://www.healthyplacesindex.org/"
+      },
+      "averaging_hours": null,
+      "daily_statistic": null,
+      "daily_statistic_label": null,
+      "period_statistic": null,
+      "period_statistic_label": null,
+      "levels": [
+        {
+          "key": "least-healthy",
+          "label": "Least healthy 25% of California tracts",
+          "color": "#7a0177",
+          "tier": null,
+          "description": "",
+          "guidance": "",
+          "min": null,
+          "max": null,
+          "value": 1,
+          "opacity": 0
+        }
+      ]
     }
   }
 }

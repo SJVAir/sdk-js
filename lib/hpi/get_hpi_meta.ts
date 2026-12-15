@@ -76,6 +76,11 @@ export class HPIMeta implements HPIMetaData {
   get scales(): HPIMetaData["scales"] {
     return this.meta.scales;
   }
+
+  /** The one-level scale that outlines the least healthy 25% of tracts. */
+  get outline(): HPIMetaData["outline"] {
+    return this.meta.outline;
+  }
 }
 
 /**

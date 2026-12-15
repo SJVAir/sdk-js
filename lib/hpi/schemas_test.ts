@@ -34,14 +34,28 @@ Deno.test("the entry type ids are the 43, and nothing else", () => {
 Deno.test("the meta's fields and scales have exactly the 43 ids", () => {
   assertEquals(Object.keys(meta.data.fields), [...HPI_FIELDS]);
   assertEquals(Object.keys(meta.data.scales), [...HPI_FIELDS]);
+});
+
+Deno.test("a meta with a field the SDK doesn't know yet still parses", () => {
   const extra = structuredClone(meta.data);
   // deno-lint-ignore no-explicit-any
-  (extra.fields as any)["hpi-bogus"] = extra.fields["hpi-score"];
-  assertEquals(hpiMetaSchema.safeParse(extra).success, false);
-  const missing = structuredClone(meta.data);
+  (extra.fields as any)["hpi-new"] = extra.fields["hpi-score"];
   // deno-lint-ignore no-explicit-any
-  delete (missing.scales as any)["hpi-white"];
-  assertEquals(hpiMetaSchema.safeParse(missing).success, false);
+  (extra.scales as any)["hpi-new"] = extra.scales["hpi-score"];
+  const parsed = hpiMetaSchema.parse(extra);
+  assert("hpi-new" in parsed.fields);
+  assert("hpi-new" in parsed.scales);
+});
+
+Deno.test("the meta carries the outline scale and the no-score label", () => {
+  const parsed = hpiMetaSchema.parse(meta.data);
+  assertEquals(parsed.outline.levels[0].key, "least-healthy");
+  assertEquals(parsed.outline.levels.length, 1);
+  assertEquals(parsed.texts.no_score_label, "No HPI score");
+  const bad = structuredClone(meta.data);
+  // deno-lint-ignore no-explicit-any
+  delete (bad as any).outline;
+  assertEquals(hpiMetaSchema.safeParse(bad).success, false);
 });
 
 Deno.test("a bad value fails the values schema", () => {

@@ -192,8 +192,8 @@ interface HPIMetaSchema extends
     }>;
     /** The overall fields, the policy areas and the context fields */
     groups: z.ZodArray<HPIGroupSchema>;
-    /** Every field, by id */
-    fields: z.ZodRecord<HPIFieldSchema, HPIFieldInfoSchema>;
+    /** Every field, by id; a field the SDK doesn't know yet still parses */
+    fields: z.ZodRecord<z.ZodString, HPIFieldInfoSchema>;
     /** Texts to show beside values; `percentile` has a `{percent}` placeholder */
     texts: z.ZodObject<{
       percentile: z.ZodString;
@@ -207,9 +207,13 @@ interface HPIMetaSchema extends
       not_covered: z.ZodString;
       no_value: z.ZodString;
       estimates: z.ZodString;
+      /** The label for a tract with no HPI score */
+      no_score_label: z.ZodString;
     }>;
     /** The scale for each field, by id */
-    scales: z.ZodRecord<HPIFieldSchema, typeof scaleSchema>;
+    scales: z.ZodRecord<z.ZodString, typeof scaleSchema>;
+    /** The one-level scale that outlines the least healthy 25% of tracts */
+    outline: typeof scaleSchema;
   }> {}
 /** The metadata returned from hpi/3.0/meta */
 export const hpiMetaSchema: HPIMetaSchema = z.object({
@@ -228,7 +232,7 @@ export const hpiMetaSchema: HPIMetaSchema = z.object({
     logo: z.string().nullable(),
   }),
   groups: z.array(hpiGroupSchema),
-  fields: z.record(hpiFieldSchema, hpiFieldInfoSchema),
+  fields: z.record(z.string(), hpiFieldInfoSchema),
   texts: z.object({
     percentile: z.string(),
     quartile: z.object({
@@ -241,8 +245,10 @@ export const hpiMetaSchema: HPIMetaSchema = z.object({
     not_covered: z.string(),
     no_value: z.string(),
     estimates: z.string(),
+    no_score_label: z.string(),
   }),
-  scales: z.record(hpiFieldSchema, scaleSchema),
+  scales: z.record(z.string(), scaleSchema),
+  outline: scaleSchema,
 });
 
 interface HPITractValueSchema extends

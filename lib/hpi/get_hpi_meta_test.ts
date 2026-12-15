@@ -17,6 +17,7 @@ Deno.test("getHPIMeta fetches hpi/3.0/meta/ and wraps it", async () => {
     assertEquals(result.asIter.fields[0].id, "hpi-score");
     assertEquals(result.asIter.fields.map((f) => f.id), [...HPI_FIELDS]);
     assertEquals(result.asIter.scales.length, 43);
+    assertEquals(result.outline.levels[0].key, "least-healthy");
     assertEquals(
       result.asIter.groups.map((g) => g.key),
       meta.data.groups.map((g) => g.key),

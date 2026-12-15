@@ -2,11 +2,9 @@
 
 ## 5.2.0 (Unreleased)
 
-Needs a server running the sjvair.com Healthy Places Index endpoints; additive,
-no code changes needed to upgrade from 5.1.
-
-Betas: **5.2.0-beta.1** (2026-12-15): everything below (#76). It needs a server
-running sjvair.com#370 until that reaches production.
+Needs a server running sjvair.com #370 (the Healthy Places Index endpoints);
+until it is deployed, the HPI calls fail against www.sjvair.com. Additive, no
+code changes needed to upgrade from 5.1.
 
 ### Added
 
@@ -14,7 +12,10 @@ running sjvair.com#370 until that reaches production.
   `getHPIMeta()` (groups, 43 fields, texts and scales; `HPIMeta`),
   `getHPIValues(field)` (one field for every tract), `getHPITracts(query)`
   (tract records, every page) and `getHPITract(code, query)` (one tract), and
-  the types `HPIField`, `HPITract`, `HPIValues` and their kin.
+  the types `HPIField`, `HPITract`, `HPIValues` and their kin. The meta also
+  carries `outline` (a one-level scale for the least healthy 25% of tracts) and
+  `texts.no_score_label`; its `fields` and `scales` are keyed by any string, so
+  a field the server adds later doesn't fail parsing.
 
 ## 5.1.0 (2026-12-15)
 
