@@ -156,9 +156,9 @@ interface HPIGroupSchema extends
     /** The group in presentation form */
     label: z.ZodString;
     /** The group's fields (a policy area's indicators) */
-    entry_types: z.ZodArray<HPIFieldSchema>;
+    entry_types: z.ZodArray<z.ZodString>;
     /** A policy area's own field; absent on other groups */
-    entry_type: z.ZodOptional<HPIFieldSchema>;
+    entry_type: z.ZodOptional<z.ZodString>;
     /** A policy area's share of the HPI score (0-1); absent on other groups */
     weight: z.ZodOptional<z.ZodNumber>;
   }> {}
@@ -166,8 +166,8 @@ interface HPIGroupSchema extends
 export const hpiGroupSchema: HPIGroupSchema = z.object({
   key: z.string(),
   label: z.string(),
-  entry_types: z.array(hpiFieldSchema),
-  entry_type: hpiFieldSchema.optional(),
+  entry_types: z.array(z.string()),
+  entry_type: z.string().optional(),
   weight: z.number().optional(),
 });
 
@@ -291,12 +291,12 @@ export const hpiTractValueSchema: HPITractValueSchema = z.object({
 interface HPIValuesSchema extends
   z.ZodObject<{
     /** The field the values are for */
-    field: HPIFieldSchema;
+    field: z.ZodString;
     /** Every 2020 census tract, by tract code */
     tracts: z.ZodRecord<z.ZodString, HPITractValueSchema>;
   }> {}
 /** One field for every tract, as returned from hpi/3.0/values */
 export const hpiValuesSchema: HPIValuesSchema = z.object({
-  field: hpiFieldSchema,
+  field: z.string(),
   tracts: z.record(z.string(), hpiTractValueSchema),
 });

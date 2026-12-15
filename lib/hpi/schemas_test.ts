@@ -47,6 +47,19 @@ Deno.test("a meta with a field the SDK doesn't know yet still parses", () => {
   assert("hpi-new" in parsed.scales);
 });
 
+Deno.test("a group that lists a field the SDK doesn't know parses", () => {
+  const extra = structuredClone(meta.data);
+  extra.groups[0].entry_types.push("hpi-new" as never);
+  // deno-lint-ignore no-explicit-any
+  (extra.groups[0] as any).entry_type = "hpi-new";
+  const parsed = hpiMetaSchema.parse(extra);
+  assert(parsed.groups[0].entry_types.includes("hpi-new"));
+  assertEquals(
+    hpiValuesSchema.parse({ ...score.data, field: "hpi-new" }).field,
+    "hpi-new",
+  );
+});
+
 Deno.test("the meta carries the outline scale and the no-score label", () => {
   const parsed = hpiMetaSchema.parse(meta.data);
   assertEquals(parsed.outline.levels[0].key, "least-healthy");
@@ -64,7 +77,7 @@ Deno.test("a bad value fails the values schema", () => {
   (bad.tracts["06019000101"] as any).value = "x";
   assertEquals(hpiValuesSchema.safeParse(bad).success, false);
   assertEquals(
-    hpiValuesSchema.safeParse({ ...score.data, field: "pm25" }).success,
+    hpiValuesSchema.safeParse({ ...score.data, field: 5 }).success,
     false,
   );
 });
