@@ -10,6 +10,9 @@ changes needed to upgrade from 5.0.
 - `getMonitors(entryType, { dataset })`: with `"weather"`, lists CIMIS weather
   stations with their latest reading (`current/<entry_type>/?dataset=`). New
   `MonitorsCurrentOptions`; `MonitorsAtOptions` gains `dataset?: never`.
+- `getWeatherMeta()` (`monitors/weather/meta/`): the weather colour scales
+  (temperature, humidity, dew point, wind speed, precipitation as a day's total)
+  and notes, with the types `WeatherMeta` and `WeatherNote`.
 
 ## 5.0.0 (2026-11-25)
 

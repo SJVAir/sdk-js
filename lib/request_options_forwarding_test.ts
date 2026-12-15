@@ -49,6 +49,7 @@ import {
 import { getMonitors } from "./monitors/get_monitors.ts";
 import { getMonitorsList } from "./monitors/get_monitors_list.ts";
 import { getMonitorsMeta } from "./monitors/get_monitors_meta.ts";
+import { getWeatherMeta } from "./monitors/get_weather_meta.ts";
 import type { MonitorEntriesArchive } from "./monitors/types.ts";
 import { getChemicalDetails } from "./pesticides/get_chemical_details.ts";
 import { getChemicalsList } from "./pesticides/get_chemicals_list.ts";
@@ -203,6 +204,7 @@ const rows: Array<[string, (options: RequestOptions) => Promise<unknown>]> = [
   ],
   ["getMonitorsList", (o) => getMonitorsList(o)],
   ["getMonitorsMeta", (o) => getMonitorsMeta(o)],
+  ["getWeatherMeta", (o) => getWeatherMeta(o)],
   ["getChemicalDetails", (o) => getChemicalDetails("c", o)],
   ["getChemicalsList", (o) => getChemicalsList({}, o)],
   ["getCommoditiesList", (o) => getCommoditiesList({}, o)],

@@ -1,0 +1,453 @@
+{
+  "data": {
+    "scales": {
+      "temperature": {
+        "id": "temperature",
+        "label": "Temperature",
+        "units": "°F",
+        "kind": "range",
+        "source": null,
+        "averaging_hours": null,
+        "daily_statistic": null,
+        "daily_statistic_label": null,
+        "period_statistic": null,
+        "period_statistic_label": null,
+        "levels": [
+          {
+            "key": "freezing",
+            "label": "Freezing",
+            "color": "#4c6edb",
+            "opacity": null,
+            "tier": null,
+            "description": "At or below freezing; ice is likely.",
+            "guidance": "",
+            "min": null,
+            "max": 32,
+            "value": null
+          },
+          {
+            "key": "cold",
+            "label": "Cold",
+            "color": "#6fa8dc",
+            "opacity": null,
+            "tier": null,
+            "description": "Cold enough for a heavy coat.",
+            "guidance": "",
+            "min": 32,
+            "max": 50,
+            "value": null
+          },
+          {
+            "key": "cool",
+            "label": "Cool",
+            "color": "#8fd3c7",
+            "opacity": null,
+            "tier": null,
+            "description": "Cool; a jacket is comfortable.",
+            "guidance": "",
+            "min": 50,
+            "max": 65,
+            "value": null
+          },
+          {
+            "key": "mild",
+            "label": "Mild",
+            "color": "#a6d96a",
+            "opacity": null,
+            "tier": null,
+            "description": "Mild and pleasant for most people.",
+            "guidance": "",
+            "min": 65,
+            "max": 80,
+            "value": null
+          },
+          {
+            "key": "warm",
+            "label": "Warm",
+            "color": "#fee08b",
+            "opacity": null,
+            "tier": null,
+            "description": "Warm; shade and water help.",
+            "guidance": "",
+            "min": 80,
+            "max": 90,
+            "value": null
+          },
+          {
+            "key": "hot",
+            "label": "Hot",
+            "color": "#fdae61",
+            "opacity": null,
+            "tier": null,
+            "description": "Hot; limit time in the sun.",
+            "guidance": "",
+            "min": 90,
+            "max": 100,
+            "value": null
+          },
+          {
+            "key": "very-hot",
+            "label": "Very hot",
+            "color": "#f46d43",
+            "opacity": null,
+            "tier": null,
+            "description": "Very hot; heat illness is a risk outdoors.",
+            "guidance": "",
+            "min": 100,
+            "max": 110,
+            "value": null
+          },
+          {
+            "key": "extreme-heat",
+            "label": "Extreme heat",
+            "color": "#a50026",
+            "opacity": null,
+            "tier": null,
+            "description": "Dangerous heat; avoid time outdoors.",
+            "guidance": "",
+            "min": 110,
+            "max": null,
+            "value": null
+          }
+        ]
+      },
+      "humidity": {
+        "id": "humidity",
+        "label": "Humidity",
+        "units": "%",
+        "kind": "range",
+        "source": null,
+        "averaging_hours": null,
+        "daily_statistic": null,
+        "daily_statistic_label": null,
+        "period_statistic": null,
+        "period_statistic_label": null,
+        "levels": [
+          {
+            "key": "very-dry",
+            "label": "Very dry",
+            "color": "#a6611a",
+            "opacity": null,
+            "tier": null,
+            "description": "Very dry air; skin and throat dry out.",
+            "guidance": "",
+            "min": 0,
+            "max": 20,
+            "value": null
+          },
+          {
+            "key": "dry",
+            "label": "Dry",
+            "color": "#dfc27d",
+            "opacity": null,
+            "tier": null,
+            "description": "Dry air.",
+            "guidance": "",
+            "min": 20,
+            "max": 40,
+            "value": null
+          },
+          {
+            "key": "comfortable",
+            "label": "Comfortable",
+            "color": "#cfe3d4",
+            "opacity": null,
+            "tier": null,
+            "description": "Comfortable for most people.",
+            "guidance": "",
+            "min": 40,
+            "max": 60,
+            "value": null
+          },
+          {
+            "key": "humid",
+            "label": "Humid",
+            "color": "#80cdc1",
+            "opacity": null,
+            "tier": null,
+            "description": "Humid; the air feels heavy.",
+            "guidance": "",
+            "min": 60,
+            "max": 80,
+            "value": null
+          },
+          {
+            "key": "very-humid",
+            "label": "Very humid",
+            "color": "#018571",
+            "opacity": null,
+            "tier": null,
+            "description": "Very humid and close.",
+            "guidance": "",
+            "min": 80,
+            "max": null,
+            "value": null
+          }
+        ]
+      },
+      "dewpoint": {
+        "id": "dewpoint",
+        "label": "Dew Point",
+        "units": "°F",
+        "kind": "range",
+        "source": {
+          "name": "National Weather Service",
+          "url": "https://www.weather.gov/"
+        },
+        "averaging_hours": null,
+        "daily_statistic": null,
+        "daily_statistic_label": null,
+        "period_statistic": null,
+        "period_statistic_label": null,
+        "levels": [
+          {
+            "key": "very-dry",
+            "label": "Very dry",
+            "color": "#dfc27d",
+            "opacity": null,
+            "tier": null,
+            "description": "Dry; the air feels crisp.",
+            "guidance": "",
+            "min": null,
+            "max": 40,
+            "value": null
+          },
+          {
+            "key": "comfortable",
+            "label": "Comfortable",
+            "color": "#80cdc1",
+            "opacity": null,
+            "tier": null,
+            "description": "Comfortable for most people.",
+            "guidance": "",
+            "min": 40,
+            "max": 55,
+            "value": null
+          },
+          {
+            "key": "sticky",
+            "label": "Sticky",
+            "color": "#35978f",
+            "opacity": null,
+            "tier": null,
+            "description": "Muggy; most people notice the moisture.",
+            "guidance": "",
+            "min": 55,
+            "max": 65,
+            "value": null
+          },
+          {
+            "key": "oppressive",
+            "label": "Oppressive",
+            "color": "#01665e",
+            "opacity": null,
+            "tier": null,
+            "description": "Oppressive; the air feels thick and sweat does not cool you.",
+            "guidance": "",
+            "min": 65,
+            "max": null,
+            "value": null
+          }
+        ]
+      },
+      "windspeed": {
+        "id": "windspeed",
+        "label": "Wind Speed",
+        "units": "mph",
+        "kind": "range",
+        "source": {
+          "name": "National Weather Service",
+          "url": "https://www.weather.gov/"
+        },
+        "averaging_hours": null,
+        "daily_statistic": null,
+        "daily_statistic_label": null,
+        "period_statistic": null,
+        "period_statistic_label": null,
+        "levels": [
+          {
+            "key": "calm",
+            "label": "Calm",
+            "color": "#d9d9d9",
+            "opacity": null,
+            "tier": null,
+            "description": "Smoke rises vertically.",
+            "guidance": "",
+            "min": 0,
+            "max": 1,
+            "value": null
+          },
+          {
+            "key": "light-air",
+            "label": "Light air",
+            "color": "#efedf5",
+            "opacity": null,
+            "tier": null,
+            "description": "Smoke drifts; leaves barely move.",
+            "guidance": "",
+            "min": 1,
+            "max": 4,
+            "value": null
+          },
+          {
+            "key": "light-breeze",
+            "label": "Light breeze",
+            "color": "#dadaeb",
+            "opacity": null,
+            "tier": null,
+            "description": "Wind felt on the face; leaves rustle.",
+            "guidance": "",
+            "min": 4,
+            "max": 8,
+            "value": null
+          },
+          {
+            "key": "gentle-breeze",
+            "label": "Gentle breeze",
+            "color": "#bcbddc",
+            "opacity": null,
+            "tier": null,
+            "description": "Leaves and small twigs in constant motion.",
+            "guidance": "",
+            "min": 8,
+            "max": 13,
+            "value": null
+          },
+          {
+            "key": "moderate-breeze",
+            "label": "Moderate breeze",
+            "color": "#9e9ac8",
+            "opacity": null,
+            "tier": null,
+            "description": "Dust and loose paper raised; small branches move.",
+            "guidance": "",
+            "min": 13,
+            "max": 19,
+            "value": null
+          },
+          {
+            "key": "fresh-breeze",
+            "label": "Fresh breeze",
+            "color": "#807dba",
+            "opacity": null,
+            "tier": null,
+            "description": "Small trees sway.",
+            "guidance": "",
+            "min": 19,
+            "max": 25,
+            "value": null
+          },
+          {
+            "key": "strong",
+            "label": "Strong",
+            "color": "#6a51a3",
+            "opacity": null,
+            "tier": null,
+            "description": "Large branches move; walking into the wind is hard.",
+            "guidance": "",
+            "min": 25,
+            "max": 39,
+            "value": null
+          },
+          {
+            "key": "gale",
+            "label": "Gale",
+            "color": "#3f007d",
+            "opacity": null,
+            "tier": null,
+            "description": "Twigs break off trees; walking is very difficult.",
+            "guidance": "",
+            "min": 39,
+            "max": null,
+            "value": null
+          }
+        ]
+      },
+      "precipitation": {
+        "id": "precipitation",
+        "label": "Precipitation",
+        "units": "in",
+        "kind": "range",
+        "source": null,
+        "averaging_hours": null,
+        "daily_statistic": null,
+        "daily_statistic_label": null,
+        "period_statistic": null,
+        "period_statistic_label": null,
+        "levels": [
+          {
+            "key": "none",
+            "label": "None",
+            "color": "#d9d9d9",
+            "opacity": null,
+            "tier": null,
+            "description": "No measurable precipitation.",
+            "guidance": "",
+            "min": 0,
+            "max": 0.01,
+            "value": null
+          },
+          {
+            "key": "light",
+            "label": "Light",
+            "color": "#c6dbef",
+            "opacity": null,
+            "tier": null,
+            "description": "A light sprinkle for the day.",
+            "guidance": "",
+            "min": 0.01,
+            "max": 0.1,
+            "value": null
+          },
+          {
+            "key": "moderate",
+            "label": "Moderate",
+            "color": "#6baed6",
+            "opacity": null,
+            "tier": null,
+            "description": "A steady day of rain.",
+            "guidance": "",
+            "min": 0.1,
+            "max": 0.5,
+            "value": null
+          },
+          {
+            "key": "heavy",
+            "label": "Heavy",
+            "color": "#2171b5",
+            "opacity": null,
+            "tier": null,
+            "description": "A heavy day of rain.",
+            "guidance": "",
+            "min": 0.5,
+            "max": 1,
+            "value": null
+          },
+          {
+            "key": "very-heavy",
+            "label": "Very heavy",
+            "color": "#08306b",
+            "opacity": null,
+            "tier": null,
+            "description": "A very heavy day of rain; flooding is possible.",
+            "guidance": "",
+            "min": 1,
+            "max": null,
+            "value": null
+          }
+        ]
+      }
+    },
+    "notes": {
+      "siting": {
+        "key": "siting",
+        "text": "Measured 2 m above irrigated grass at agricultural weather stations, so readings can run cooler and more humid than nearby streets.",
+        "applies_to": [
+          "temperature",
+          "humidity",
+          "dewpoint"
+        ]
+      }
+    }
+  }
+}
