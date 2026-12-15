@@ -1,6 +1,6 @@
 {
   "name": "@sjvair/sdk",
-  "version": "5.1.0",
+  "version": "5.2.0",
   "license": "MIT",
   "exclude": [".worktrees/"],
   "tasks": {
@@ -66,6 +66,12 @@
     "./hms/smoke/get_smoke": "./lib/hms/smoke/get_smoke.ts",
     "./hms/smoke/get_smoke_for_place": "./lib/hms/smoke/get_smoke_for_place.ts",
     "./hms/smoke/types": "./lib/hms/smoke/types.ts",
+    "./hpi": "./lib/hpi/mod.ts",
+    "./hpi/get_hpi_meta": "./lib/hpi/get_hpi_meta.ts",
+    "./hpi/get_hpi_values": "./lib/hpi/get_hpi_values.ts",
+    "./hpi/get_hpi_tracts": "./lib/hpi/get_hpi_tracts.ts",
+    "./hpi/get_hpi_tract": "./lib/hpi/get_hpi_tract.ts",
+    "./hpi/types": "./lib/hpi/types.ts",
     "./http": "./lib/http/mod.ts",
     "./http/defaults": "./lib/http/defaults.ts",
     "./http/error": "./lib/http/error.ts",

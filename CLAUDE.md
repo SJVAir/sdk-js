@@ -16,8 +16,11 @@ widget. The server is sjvair.com.
   by hand all publish to JSR. One yes never carries over to the next, even later
   in the same session or as the natural next step of a task. Stop, ask, and
   wait.
-- **No PR just for a version bump.** The bump goes in the PR that carries the
-  work, or on the release branch (`release/x.y.z`).
+- **No PR just for a version bump.** The bump goes in the branch that carries
+  the work (the feature branch, or the release branch when there is one).
+- **No extra branches for small changes** _(the user, 2026-12-15)_: a docs fix
+  or other small change goes on the branch the work is already happening on, not
+  a new branch and PR of its own.
 - **Work on a branch, and merge only through a GitHub PR with the user's
   explicit yes.** PRs have no CI, so run the checks below first and say what you
   ran.
@@ -137,9 +140,11 @@ Every public file is listed in `deno.json`'s `exports`. Add new ones there.
   case, and no tests that older responses still parse. Use `.optional()` or
   `.nullable()` only when the current server really omits a field or sends
   `null`.
-- **So the server change comes first.** A release that needs one waits until
-  it's live on sjvair.com, unless the user decides otherwise. A beta needs a
-  server running the matching sjvair.com branch; say so in the PR.
+- **Release as soon as the work is done; no betas** _(the user, 2026-12-15)_. A
+  release that needs a server change can go out before that change is live: say
+  in `CHANGELOG.md` which sjvair.com PR it needs, and that its new calls fail
+  against www.sjvair.com until that PR is deployed. Fixes found later are patch
+  releases.
 - **Types come from the Zod schemas.** Never write one by hand when a schema
   exists:
 
@@ -166,9 +171,10 @@ Only with the user's yes (see "Rules").
    `chore: Release <version>` commit.
 2. Push the `v<version>` tag. The workflow then runs `deno publish`.
 
-**Branches** _(the user, 2026-10-25)_: `main` matches the latest published
-release. Work for an upcoming version goes through a `release/<version>` branch
-made from `main`. Feature and fix PRs go into it, and betas (`<version>-beta.N`)
-are tagged from it. At the final release it merges into `main`, and the tag goes
-there. Only urgent fixes to the current release go straight to `main`, as a
-patch version, and are then merged into the open release branch.
+**Branches** _(the user, 2026-10-25; narrowed 2026-12-15)_: `main` matches the
+latest published release. A release with **one feature** uses that feature's
+branch alone: its PR into `main` carries the bump and gets the tag. A
+**`release/<version>` branch** made from `main` is only for a release that
+gathers **several** feature branches: they go into it, and it merges into `main`
+at the release. Only urgent fixes to the current release go straight to `main`,
+as a patch version, and are then merged into any open release branch.

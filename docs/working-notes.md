@@ -80,7 +80,7 @@ something would catch the next person too.
 Every publish needs the user's own yes (`CLAUDE.md`).
 
 - **The npm mirror lags JSR** by minutes, and its `latest` tag can lag longer.
-  While a beta is out, that tag may point at the beta, although JSR's doesn't.
-- **A final release also gets a GitHub release,** made from the existing tag.
-  Betas get only a tag. Making the GitHub release doesn't publish again: only
-  the tag push does.
+  After `5.2.0-beta.1` (the last beta; betas stopped on 2026-12-15) it pointed
+  at the beta until the next final release.
+- **A release also gets a GitHub release,** made from the existing tag. Making
+  the GitHub release doesn't publish again: only the tag push does.

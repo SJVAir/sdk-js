@@ -1,5 +1,22 @@
 # Changelog
 
+## 5.2.0 (2026-12-15)
+
+Needs a server running sjvair.com #370 (the Healthy Places Index endpoints);
+until it is deployed, the HPI calls fail against www.sjvair.com. Additive, no
+code changes needed to upgrade from 5.1.
+
+### Added
+
+- `@sjvair/sdk/hpi`: the Healthy Places Index by census tract, with
+  `getHPIMeta()` (groups, 43 fields, texts and scales; `HPIMeta`),
+  `getHPIValues(field)` (one field for every tract), `getHPITracts(query)`
+  (tract records, every page) and `getHPITract(code, query)` (one tract), and
+  the types `HPIField`, `HPITract`, `HPIValues` and their kin. The meta also
+  carries `outline` (a one-level scale for the least healthy 25% of tracts) and
+  `texts.no_score_label`; its `fields` and `scales` are keyed by any string, so
+  a field the server adds later doesn't fail parsing.
+
 ## 5.1.0 (2026-12-15)
 
 Needs a server running the sjvair.com weather-stations change; additive, no code
