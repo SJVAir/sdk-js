@@ -65,8 +65,8 @@ deno test --allow-net --allow-env --env-file lib/monitors/mod_test.ts
 TEST_REMOTE=1 deno test --allow-net --allow-env --env-file
 ```
 
-Nineteen test files need no server; `docs/working-notes.md` has the command that
-runs them all.
+Twenty-one test files need no server; `docs/working-notes.md` has the command
+that runs them all.
 
 For the rest, copy `.env.template` to `.env` and fill in:
 
