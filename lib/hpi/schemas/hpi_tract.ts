@@ -13,7 +13,16 @@ interface HPITractSchema extends
     /** Urban type (2010 tracts only; an empty string otherwise) */
     urban_type: z.ZodString;
     /** The HPI quartile, 1 (least healthy) to 4; `null` when not scored */
-    hpi_quartile: z.ZodNullable<z.ZodNumber>;
+    hpi_quartile: z.ZodNullable<
+      z.ZodUnion<
+        readonly [
+          z.ZodLiteral<1>,
+          z.ZodLiteral<2>,
+          z.ZodLiteral<3>,
+          z.ZodLiteral<4>,
+        ]
+      >
+    >;
     /** Whether the tract is in the least healthy 25% */
     least_healthy_25pct: z.ZodNullable<z.ZodBoolean>;
     /** The tract's population */
@@ -178,7 +187,13 @@ export const hpiTractSchema: HPITractSchema = z.object({
   name: z.string(),
   census_year: z.string(),
   urban_type: z.string(),
-  hpi_quartile: z.number().nullable(),
+  hpi_quartile: z.union([
+    z.literal(1),
+    z.literal(2),
+    z.literal(3),
+    z.literal(4),
+  ])
+    .nullable(),
   least_healthy_25pct: z.boolean().nullable(),
   population: z.number().nullable(),
   pct_group_quarters: z.number().nullable(),

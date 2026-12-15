@@ -72,7 +72,7 @@ tract records
 - [x] `/api/2.0/hpi/3.0/meta/`
 - [x] `/api/2.0/hpi/3.0/values/` (`?field=`)
 - [x] `/api/2.0/hpi/3.0/` (`?year=`, `?region_id=&within_mode=`, score ranges,
-      quartile)
+      quartile, least healthy)
 - [x] `/api/2.0/hpi/3.0/<tract>/` (`?year=`)
 
 ## Emissions
