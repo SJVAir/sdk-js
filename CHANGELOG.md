@@ -1,6 +1,6 @@
 # Changelog
 
-## 5.2.0 (Unreleased)
+## 5.2.0 (2026-12-15)
 
 Needs a server running sjvair.com #370 (the Healthy Places Index endpoints);
 until it is deployed, the HPI calls fail against www.sjvair.com. Additive, no
