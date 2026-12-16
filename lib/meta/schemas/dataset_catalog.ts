@@ -87,12 +87,21 @@ interface DatasetEntryDisplaySchema extends
     chart: z.ZodNullable<z.ZodEnum<{ line: "line"; bar: "bar" }>>;
     /** The lowest value a chart's y axis should start at, or null */
     y_min: z.ZodNullable<z.ZodNumber>;
+    /**
+     * How to show a value: `percent` (a 0-1 fraction: multiply by 100, then
+     * add the units `%`), `number` or `currency`; null shows the value as is.
+     * Only the Healthy Places Index sets one
+     */
+    format: z.ZodNullable<
+      z.ZodEnum<{ percent: "percent"; number: "number"; currency: "currency" }>
+    >;
   }> {}
 /** Hints for presenting an entry type's values */
 export const datasetEntryDisplaySchema: DatasetEntryDisplaySchema = z.object({
   precision: z.number().nullable(),
   chart: z.enum(["line", "bar"]).nullable(),
   y_min: z.number().nullable(),
+  format: z.enum(["percent", "number", "currency"]).nullable(),
 });
 
 interface DatasetEntryTypeSchema extends

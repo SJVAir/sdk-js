@@ -1,5 +1,21 @@
 # Changelog
 
+## 5.4.0 (2026-12-16)
+
+Describes a key that sjvair.com
+[#373](https://github.com/SJVAir/sjvair.com/pull/373) adds to the dataset
+catalog; www.sjvair.com sends it once #373 is deployed, and until then
+`display.format` is `undefined` there. Calls don't validate replies, so nothing
+fails at runtime. Code that builds a `DatasetCatalog` itself, such as test
+fakes, adds `format: null` to each `display`; nothing else changes from 5.3.
+
+### Added
+
+- `display.format` on each catalog entry type (`getDatasetCatalog()`): `percent`
+  (a 0-1 fraction: multiply by 100, then add the units `%`), `number` or
+  `currency`; `null` shows the value as is. Only the Healthy Places Index sets
+  one.
+
 ## 5.3.0 (2026-12-15)
 
 Needs a server running
