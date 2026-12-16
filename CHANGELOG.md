@@ -1,5 +1,20 @@
 # Changelog
 
+## 5.3.0 (2026-12-15)
+
+Needs a server running
+[sjvair.com #374](https://github.com/SJVAir/sjvair.com/pull/374) (each HPI meta
+field's `column`); the HPI calls already need #370, so they fail against
+www.sjvair.com until both are deployed. Additive, no code changes needed to
+upgrade from 5.2.
+
+### Added
+
+- `HPIFieldInfo.column` (`getHPIMeta()`'s `fields`): the key of the field's
+  value in an `HPITract`; its percentile is `<column>_p` when `percentile` is
+  true. Read it rather than keeping an id-to-column map. It is a plain string so
+  a field the SDK doesn't know yet still parses.
+
 ## 5.2.0 (2026-12-15)
 
 Needs a server running sjvair.com #370 (the Healthy Places Index endpoints);

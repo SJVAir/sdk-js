@@ -103,6 +103,12 @@ export const hpiFieldSchema: HPIFieldSchema = z.enum(HPI_FIELDS);
 
 interface HPIFieldInfoSchema extends
   z.ZodObject<{
+    /**
+     * The key of this field's value in an `HPITract`; its percentile is
+     * `<column>_p` when `percentile` is true. A plain string, not
+     * `keyof HPITract`, so a field the SDK doesn't know yet still parses
+     */
+    column: z.ZodString;
     /** `overall`, `policy-area`, `indicator` or `context` */
     role: z.ZodEnum<{
       overall: "overall";
@@ -137,6 +143,7 @@ interface HPIFieldInfoSchema extends
   }> {}
 /** What the metadata says about one Healthy Places Index field */
 export const hpiFieldInfoSchema: HPIFieldInfoSchema = z.object({
+  column: z.string(),
   role: z.enum(["overall", "policy-area", "indicator", "context"]),
   group: z.string(),
   format: z.enum(["percent", "number", "currency"]),
