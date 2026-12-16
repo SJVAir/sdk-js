@@ -6,7 +6,8 @@ Describes a key that sjvair.com
 [#373](https://github.com/SJVAir/sjvair.com/pull/373) adds to the dataset
 catalog; www.sjvair.com sends it once #373 is deployed, and until then
 `display.format` is `undefined` there. Calls don't validate replies, so nothing
-fails at runtime. Additive, no code changes needed to upgrade from 5.3.
+fails at runtime. Code that builds a `DatasetCatalog` itself, such as test
+fakes, adds `format: null` to each `display`; nothing else changes from 5.3.
 
 ### Added
 

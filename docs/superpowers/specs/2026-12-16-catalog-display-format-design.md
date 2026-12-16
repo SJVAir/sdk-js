@@ -17,12 +17,13 @@ through at runtime: calls don't validate replies.
 
 - `datasetEntryDisplaySchema` gains
   `format: z.enum(["percent", "number", "currency"]).nullable()`.
-- **Required.** Calls return the server's JSON unchecked, so a required key
-  can't break a client at runtime; against a server without #373 (www.sjvair.com
-  until it is deployed) the value is `undefined`, which a check like
-  `format === "percent"` reads like null. Required matches every server that has
-  #373 and follows the no-fallbacks rule. The user decided this on 2026-12-16,
-  after first weighing an optional key.
+- **Required.** TypeScript code that builds a `DatasetCatalog` (the dashboard's
+  test fakes) must add `format: null` to each `display`. Calls return the
+  server's JSON unchecked, so a required key can't break a client at runtime;
+  against a server without #373 (www.sjvair.com until it is deployed) the value
+  is `undefined`, which a check like `format === "percent"` reads like null.
+  Required matches every server that has #373 and follows the no-fallbacks rule.
+  The user decided this on 2026-12-16, after first weighing an optional key.
 - `docs/working-notes.md` says schemas build types and calls don't validate, so
   required versus optional is a typing choice.
 
