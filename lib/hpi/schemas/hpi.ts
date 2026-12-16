@@ -201,9 +201,12 @@ interface HPIMetaSchema extends
     groups: z.ZodArray<HPIGroupSchema>;
     /** Every field, by id; a field the SDK doesn't know yet still parses */
     fields: z.ZodRecord<z.ZodString, HPIFieldInfoSchema>;
-    /** Texts to show beside values; `percentile` has a `{percent}` placeholder */
+    /** Texts to show beside values */
     texts: z.ZodObject<{
+      /** The overall score's percentile sentence, with a `{percent}` placeholder */
       percentile: z.ZodString;
+      /** A single field's percentile sentence, with a `{percent}` placeholder */
+      field_percentile: z.ZodString;
       quartile: z.ZodObject<{
         "1": z.ZodString;
         "2": z.ZodString;
@@ -242,6 +245,7 @@ export const hpiMetaSchema: HPIMetaSchema = z.object({
   fields: z.record(z.string(), hpiFieldInfoSchema),
   texts: z.object({
     percentile: z.string(),
+    field_percentile: z.string(),
     quartile: z.object({
       "1": z.string(),
       "2": z.string(),
