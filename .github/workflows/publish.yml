@@ -3,11 +3,12 @@ name: Publish @sjvair/sdk
 env:
   DENO_VERSION: v2.x
 
+# Publishes only when a GitHub release is published (`gh release create v<version>`).
+# Pushing a tag alone no longer publishes. A draft release publishes nothing until
+# it is published.
 on:
-  push:
-    tags:
-      - "v*"
-  workflow_dispatch:
+  release:
+    types: [published]
 
 jobs:
   jsr:
@@ -18,9 +19,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.event.release.tag_name }}
           fetch-depth: 0
       - uses: denoland/setup-deno@v1
         with:
           deno-version: ${{ env.DENO_VERSION }}
+      - name: The release tag matches deno.json's version
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          version="$(jq -r .version deno.json)"
+          if [ "$TAG" != "v$version" ]; then
+            echo "Release tag $TAG does not match deno.json version $version" >&2
+            exit 1
+          fi
       - name: Publish to jsr
         run: deno publish

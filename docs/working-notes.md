@@ -88,5 +88,7 @@ Every publish needs the user's own yes (`CLAUDE.md`).
 - **The npm mirror lags JSR** by minutes, and its `latest` tag can lag longer.
   After `5.2.0-beta.1` (the last beta; betas stopped on 2026-12-15) it pointed
   at the beta until the next final release.
-- **A release also gets a GitHub release,** made from the existing tag. Making
-  the GitHub release doesn't publish again: only the tag push does.
+- **The GitHub release is the publish** (since 2026-12-16). Creating it on the
+  merge commit makes the tag and starts the workflow. Releases before 5.3.0 were
+  published by a tag push, and 5.3.0 and 5.4.0 got their GitHub releases
+  afterwards.

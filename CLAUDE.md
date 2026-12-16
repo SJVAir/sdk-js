@@ -12,10 +12,9 @@ widget. The server is sjvair.com.
 ## Rules
 
 - **Never publish without the user's explicit yes for that specific publish.**
-  Pushing a `v*` tag, running `deno publish` and starting the publish workflow
-  by hand all publish to JSR. One yes never carries over to the next, even later
-  in the same session or as the natural next step of a task. Stop, ask, and
-  wait.
+  Publishing a GitHub release (`gh release create`) and running `deno publish`
+  both publish to JSR. One yes never carries over to the next, even later in the
+  same session or as the natural next step of a task. Stop, ask, and wait.
 - **No PR just for a version bump.** The bump goes in the branch that carries
   the work (the feature branch, or the release branch when there is one).
 - **No extra branches for small changes** _(the user, 2026-12-15)_: a docs fix
@@ -169,12 +168,18 @@ Only with the user's yes (see "Rules").
 
 1. Set `version` in `deno.json` and add the release to `CHANGELOG.md`, in a
    `chore: Release <version>` commit.
-2. Push the `v<version>` tag. The workflow then runs `deno publish`.
+2. After the PR merges, create the GitHub release on the merge commit:
+   `gh release create v<version> --target <merge commit> --title <version>
+   --notes-file <that version's CHANGELOG section>`.
+   That makes the tag, and the workflow (`.github/workflows/publish.yml`, on
+   `release: published`) checks that the tag matches `deno.json`'s version, then
+   runs `deno publish`. Pushing a tag alone publishes nothing. A draft release
+   publishes when it's published.
 
 **Branches** _(the user, 2026-10-25; narrowed 2026-12-15)_: `main` matches the
 latest published release. A release with **one feature** uses that feature's
-branch alone: its PR into `main` carries the bump and gets the tag. A
-**`release/<version>` branch** made from `main` is only for a release that
-gathers **several** feature branches: they go into it, and it merges into `main`
-at the release. Only urgent fixes to the current release go straight to `main`,
-as a patch version, and are then merged into any open release branch.
+branch alone: its PR into `main` carries the bump, and its merge commit gets the
+release. A **`release/<version>` branch** made from `main` is only for a release
+that gathers **several** feature branches: they go into it, and it merges into
+`main` at the release. Only urgent fixes to the current release go straight to
+`main`, as a patch version, and are then merged into any open release branch.
