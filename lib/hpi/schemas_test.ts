@@ -60,6 +60,23 @@ Deno.test("a group that lists a field the SDK doesn't know parses", () => {
   );
 });
 
+Deno.test("each field's column, and its percentile column, is a tract key", () => {
+  const parsed = hpiMetaSchema.parse(meta.data);
+  const keys = Object.keys(hpiTractSchema.shape);
+  for (const [id, field] of Object.entries(parsed.fields)) {
+    assert(keys.includes(field.column), `${id}: ${field.column}`);
+    assertEquals(
+      keys.includes(`${field.column}_p`),
+      field.percentile,
+      `${id}: ${field.column}_p`,
+    );
+  }
+  const bad = structuredClone(meta.data);
+  // deno-lint-ignore no-explicit-any
+  delete (bad.fields["hpi-score"] as any).column;
+  assertEquals(hpiMetaSchema.safeParse(bad).success, false);
+});
+
 Deno.test("the meta carries the outline scale and the no-score label", () => {
   const parsed = hpiMetaSchema.parse(meta.data);
   assertEquals(parsed.outline.levels[0].key, "least-healthy");
