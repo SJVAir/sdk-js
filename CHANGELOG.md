@@ -1,5 +1,19 @@
 # Changelog
 
+## 5.5.0 (2026-12-16)
+
+Describes a key that sjvair.com
+[#375](https://github.com/SJVAir/sjvair.com/pull/375) adds to HPI meta; a server
+without #375 leaves `texts.field_percentile` `undefined`. Calls don't validate
+replies, so nothing fails at runtime. Code that builds HPI meta `texts` itself,
+such as test fakes, adds `field_percentile`; nothing else changes from 5.4.
+
+### Added
+
+- `texts.field_percentile` in `getHPIMeta()`: the percentile sentence for a
+  single field ("Better than {percent} of California census tracts"). The
+  overall score keeps `texts.percentile`. Both have a `{percent}` placeholder.
+
 ## 5.4.0 (2026-12-16)
 
 Describes a key that sjvair.com

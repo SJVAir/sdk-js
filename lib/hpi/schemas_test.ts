@@ -88,6 +88,22 @@ Deno.test("the meta carries the outline scale and the no-score label", () => {
   assertEquals(hpiMetaSchema.safeParse(bad).success, false);
 });
 
+Deno.test("a single field's percentile sentence is separate from the overall score's", () => {
+  const parsed = hpiMetaSchema.parse(meta.data);
+  assertEquals(
+    parsed.texts.field_percentile,
+    "Better than {percent} of California census tracts",
+  );
+  assertEquals(
+    parsed.texts.percentile,
+    "Healthier conditions than {percent} of California census tracts",
+  );
+  const bad = structuredClone(meta.data);
+  // deno-lint-ignore no-explicit-any
+  delete (bad.texts as any).field_percentile;
+  assertEquals(hpiMetaSchema.safeParse(bad).success, false);
+});
+
 Deno.test("a bad value fails the values schema", () => {
   const bad = structuredClone(score.data);
   // deno-lint-ignore no-explicit-any
