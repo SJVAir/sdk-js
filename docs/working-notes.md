@@ -49,6 +49,12 @@ something would catch the next person too.
   before calling a schema wrong.
 - **Errors carry the status at `error.cause.result.status`,** and a 400's
   details at `error.cause.details`.
+- **Schemas build types; calls don't validate replies.** A function returns the
+  server's JSON as it comes (see "Responses aren't checked" in `DEFERRED.md`);
+  the Zod schemas are checked only in tests. So a required key can't break a
+  client at runtime: against a server without it, the value is just `undefined`.
+  Required versus optional is a typing choice. Fixtures captured from a real
+  server are what keep the types true.
 
 ## Types
 

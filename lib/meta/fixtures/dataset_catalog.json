@@ -41,7 +41,8 @@
             "display": {
               "precision": 1,
               "chart": "line",
-              "y_min": 0
+              "y_min": 0,
+              "format": null
             },
             "retired": null,
             "available": false
@@ -58,7 +59,8 @@
             "display": {
               "precision": 1,
               "chart": "line",
-              "y_min": 0
+              "y_min": 0,
+              "format": null
             },
             "retired": null,
             "available": false
@@ -75,7 +77,8 @@
             "display": {
               "precision": 1,
               "chart": "line",
-              "y_min": null
+              "y_min": null,
+              "format": null
             },
             "retired": null
           },
@@ -97,7 +100,8 @@
             "display": {
               "precision": 1,
               "chart": "line",
-              "y_min": 0
+              "y_min": 0,
+              "format": null
             },
             "retired": null,
             "available": false
@@ -120,7 +124,8 @@
             "display": {
               "precision": 1,
               "chart": "line",
-              "y_min": 0
+              "y_min": 0,
+              "format": null
             },
             "retired": null,
             "available": true
@@ -137,7 +142,8 @@
             "display": {
               "precision": 0,
               "chart": "line",
-              "y_min": 0
+              "y_min": 0,
+              "format": null
             },
             "retired": null
           },
@@ -153,7 +159,8 @@
             "display": {
               "precision": 1,
               "chart": "line",
-              "y_min": 0
+              "y_min": 0,
+              "format": null
             },
             "retired": null,
             "available": false
@@ -170,7 +177,8 @@
             "display": {
               "precision": 1,
               "chart": "line",
-              "y_min": 0
+              "y_min": 0,
+              "format": null
             },
             "retired": null,
             "available": false
@@ -193,7 +201,8 @@
             "display": {
               "precision": 1,
               "chart": "line",
-              "y_min": 0
+              "y_min": 0,
+              "format": null
             },
             "retired": null,
             "available": true
@@ -210,7 +219,8 @@
             "display": {
               "precision": 1,
               "chart": "line",
-              "y_min": null
+              "y_min": null,
+              "format": null
             },
             "retired": null
           },
@@ -232,7 +242,8 @@
             "display": {
               "precision": 1,
               "chart": "line",
-              "y_min": 0
+              "y_min": 0,
+              "format": null
             },
             "retired": null,
             "available": false
@@ -249,7 +260,8 @@
             "display": {
               "precision": 1,
               "chart": "line",
-              "y_min": null
+              "y_min": null,
+              "format": null
             },
             "retired": null
           }
@@ -265,7 +277,7 @@
         "geographies": [
           "monitor"
         ],
-        "meta_url": "/api/2.0/monitors/meta/",
+        "meta_url": "/api/2.0/monitors/weather/meta/",
         "places_url": "/api/2.0/monitors/?dataset=weather",
         "monitor_types": ["cimis"],
         "entry_types": [
@@ -287,7 +299,8 @@
             "display": {
               "precision": 1,
               "chart": "line",
-              "y_min": null
+              "y_min": null,
+              "format": null
             },
             "retired": null
           },
@@ -309,7 +322,8 @@
             "display": {
               "precision": 2,
               "chart": "bar",
-              "y_min": 0
+              "y_min": 0,
+              "format": null
             },
             "retired": null
           },
@@ -331,7 +345,8 @@
             "display": {
               "precision": 2,
               "chart": "bar",
-              "y_min": 0
+              "y_min": 0,
+              "format": null
             },
             "retired": null
           },
@@ -353,7 +368,8 @@
             "display": {
               "precision": 1,
               "chart": "line",
-              "y_min": null
+              "y_min": null,
+              "format": null
             },
             "retired": null
           },
@@ -375,7 +391,8 @@
             "display": {
               "precision": 1,
               "chart": "line",
-              "y_min": null
+              "y_min": null,
+              "format": null
             },
             "retired": null
           },
@@ -397,7 +414,8 @@
             "display": {
               "precision": 2,
               "chart": "bar",
-              "y_min": 0
+              "y_min": 0,
+              "format": null
             },
             "retired": null
           },
@@ -419,7 +437,8 @@
             "display": {
               "precision": 1,
               "chart": "line",
-              "y_min": null
+              "y_min": null,
+              "format": null
             },
             "retired": null
           },
@@ -441,7 +460,8 @@
             "display": {
               "precision": 1,
               "chart": "line",
-              "y_min": null
+              "y_min": null,
+              "format": null
             },
             "retired": null
           },
@@ -463,7 +483,8 @@
             "display": {
               "precision": 1,
               "chart": "line",
-              "y_min": null
+              "y_min": null,
+              "format": null
             },
             "retired": null
           },
@@ -485,7 +506,8 @@
             "display": {
               "precision": 1,
               "chart": "line",
-              "y_min": null
+              "y_min": null,
+              "format": null
             },
             "retired": null
           },
@@ -501,7 +523,8 @@
             "display": {
               "precision": 1,
               "chart": "line",
-              "y_min": null
+              "y_min": null,
+              "format": null
             },
             "retired": null
           },
@@ -523,7 +546,8 @@
             "display": {
               "precision": 1,
               "chart": "line",
-              "y_min": null
+              "y_min": null,
+              "format": null
             },
             "retired": null
           }
@@ -555,7 +579,8 @@
             "display": {
               "precision": null,
               "chart": null,
-              "y_min": null
+              "y_min": null,
+              "format": null
             },
             "retired": null
           }
@@ -587,7 +612,8 @@
             "display": {
               "precision": 1,
               "chart": "bar",
-              "y_min": 0
+              "y_min": 0,
+              "format": null
             },
             "retired": null
           }
@@ -620,7 +646,8 @@
             "display": {
               "precision": 0,
               "chart": "bar",
-              "y_min": 0
+              "y_min": 0,
+              "format": null
             },
             "retired": null
           },
@@ -637,7 +664,8 @@
             "display": {
               "precision": 0,
               "chart": "bar",
-              "y_min": 0
+              "y_min": 0,
+              "format": null
             },
             "retired": null
           },
@@ -654,7 +682,8 @@
             "display": {
               "precision": 0,
               "chart": "bar",
-              "y_min": 0
+              "y_min": 0,
+              "format": null
             },
             "retired": null
           }
@@ -686,7 +715,8 @@
             "display": {
               "precision": 0,
               "chart": "bar",
-              "y_min": 0
+              "y_min": 0,
+              "format": null
             },
             "retired": null
           }
@@ -718,7 +748,8 @@
             "display": {
               "precision": 0,
               "chart": "bar",
-              "y_min": 0
+              "y_min": 0,
+              "format": null
             },
             "retired": null
           },
@@ -734,7 +765,8 @@
             "display": {
               "precision": null,
               "chart": null,
-              "y_min": null
+              "y_min": null,
+              "format": null
             },
             "retired": null
           }
@@ -766,7 +798,8 @@
             "display": {
               "precision": 0,
               "chart": "bar",
-              "y_min": 0
+              "y_min": 0,
+              "format": null
             },
             "retired": null
           }
@@ -796,7 +829,669 @@
             "display": {
               "precision": 1,
               "chart": "bar",
-              "y_min": 0
+              "y_min": 0,
+              "format": null
+            },
+            "retired": null
+          }
+        ],
+        "retired": null
+      },
+      {
+        "id": "hpi",
+        "label": "Healthy Places Index",
+        "description": "Community conditions linked to life expectancy, ranked for every California census tract.",
+        "source": "Public Health Alliance of Southern California, California Healthy Places Index 3.0",
+        "license": "Noncommercial use only, with attribution to the Public Health Alliance of Southern California",
+        "geographies": [
+          "tract"
+        ],
+        "meta_url": "/api/2.0/hpi/3.0/meta/",
+        "places_url": "",
+        "monitor_types": null,
+        "entry_types": [
+          {
+            "id": "hpi-score",
+            "label": "Healthy Places Index score",
+            "kind": "other",
+            "units": "score",
+            "resolutions": [],
+            "aggregate": null,
+            "display": {
+              "format": "number",
+              "precision": 2,
+              "chart": null,
+              "y_min": null
+            },
+            "retired": null
+          },
+          {
+            "id": "hpi-life-expectancy",
+            "label": "Life expectancy at birth",
+            "kind": "other",
+            "units": "years",
+            "resolutions": [],
+            "aggregate": null,
+            "display": {
+              "format": "number",
+              "precision": 1,
+              "chart": null,
+              "y_min": null
+            },
+            "retired": null
+          },
+          {
+            "id": "hpi-economic",
+            "label": "Economic",
+            "kind": "other",
+            "units": "score",
+            "resolutions": [],
+            "aggregate": null,
+            "display": {
+              "format": "number",
+              "precision": 2,
+              "chart": null,
+              "y_min": null
+            },
+            "retired": null
+          },
+          {
+            "id": "hpi-education",
+            "label": "Education",
+            "kind": "other",
+            "units": "score",
+            "resolutions": [],
+            "aggregate": null,
+            "display": {
+              "format": "number",
+              "precision": 2,
+              "chart": null,
+              "y_min": null
+            },
+            "retired": null
+          },
+          {
+            "id": "hpi-social",
+            "label": "Social",
+            "kind": "other",
+            "units": "score",
+            "resolutions": [],
+            "aggregate": null,
+            "display": {
+              "format": "number",
+              "precision": 2,
+              "chart": null,
+              "y_min": null
+            },
+            "retired": null
+          },
+          {
+            "id": "hpi-transportation",
+            "label": "Transportation",
+            "kind": "other",
+            "units": "score",
+            "resolutions": [],
+            "aggregate": null,
+            "display": {
+              "format": "number",
+              "precision": 2,
+              "chart": null,
+              "y_min": null
+            },
+            "retired": null
+          },
+          {
+            "id": "hpi-housing",
+            "label": "Housing",
+            "kind": "other",
+            "units": "score",
+            "resolutions": [],
+            "aggregate": null,
+            "display": {
+              "format": "number",
+              "precision": 2,
+              "chart": null,
+              "y_min": null
+            },
+            "retired": null
+          },
+          {
+            "id": "hpi-healthcare-access",
+            "label": "Healthcare access",
+            "kind": "other",
+            "units": "score",
+            "resolutions": [],
+            "aggregate": null,
+            "display": {
+              "format": "number",
+              "precision": 2,
+              "chart": null,
+              "y_min": null
+            },
+            "retired": null
+          },
+          {
+            "id": "hpi-clean-environment",
+            "label": "Clean environment",
+            "kind": "other",
+            "units": "score",
+            "resolutions": [],
+            "aggregate": null,
+            "display": {
+              "format": "number",
+              "precision": 2,
+              "chart": null,
+              "y_min": null
+            },
+            "retired": null
+          },
+          {
+            "id": "hpi-neighborhood",
+            "label": "Neighborhood",
+            "kind": "other",
+            "units": "score",
+            "resolutions": [],
+            "aggregate": null,
+            "display": {
+              "format": "number",
+              "precision": 2,
+              "chart": null,
+              "y_min": null
+            },
+            "retired": null
+          },
+          {
+            "id": "hpi-above-poverty",
+            "label": "Above poverty",
+            "kind": "other",
+            "units": "%",
+            "resolutions": [],
+            "aggregate": null,
+            "display": {
+              "format": "percent",
+              "precision": 0,
+              "chart": null,
+              "y_min": null
+            },
+            "retired": null
+          },
+          {
+            "id": "hpi-employed",
+            "label": "Employed",
+            "kind": "other",
+            "units": "%",
+            "resolutions": [],
+            "aggregate": null,
+            "display": {
+              "format": "percent",
+              "precision": 0,
+              "chart": null,
+              "y_min": null
+            },
+            "retired": null
+          },
+          {
+            "id": "hpi-per-capita-income",
+            "label": "Income per person",
+            "kind": "other",
+            "units": "USD",
+            "resolutions": [],
+            "aggregate": null,
+            "display": {
+              "format": "currency",
+              "precision": 0,
+              "chart": null,
+              "y_min": null
+            },
+            "retired": null
+          },
+          {
+            "id": "hpi-bachelors-education",
+            "label": "Bachelor's degree or higher",
+            "kind": "other",
+            "units": "%",
+            "resolutions": [],
+            "aggregate": null,
+            "display": {
+              "format": "percent",
+              "precision": 0,
+              "chart": null,
+              "y_min": null
+            },
+            "retired": null
+          },
+          {
+            "id": "hpi-high-school-enrollment",
+            "label": "High school enrollment",
+            "kind": "other",
+            "units": "%",
+            "resolutions": [],
+            "aggregate": null,
+            "display": {
+              "format": "percent",
+              "precision": 0,
+              "chart": null,
+              "y_min": null
+            },
+            "retired": null
+          },
+          {
+            "id": "hpi-preschool-enrollment",
+            "label": "Preschool enrollment",
+            "kind": "other",
+            "units": "%",
+            "resolutions": [],
+            "aggregate": null,
+            "display": {
+              "format": "percent",
+              "precision": 0,
+              "chart": null,
+              "y_min": null
+            },
+            "retired": null
+          },
+          {
+            "id": "hpi-voting",
+            "label": "Voting",
+            "kind": "other",
+            "units": "%",
+            "resolutions": [],
+            "aggregate": null,
+            "display": {
+              "format": "percent",
+              "precision": 0,
+              "chart": null,
+              "y_min": null
+            },
+            "retired": null
+          },
+          {
+            "id": "hpi-census-response",
+            "label": "Census response",
+            "kind": "other",
+            "units": "%",
+            "resolutions": [],
+            "aggregate": null,
+            "display": {
+              "format": "percent",
+              "precision": 0,
+              "chart": null,
+              "y_min": null
+            },
+            "retired": null
+          },
+          {
+            "id": "hpi-automobile-access",
+            "label": "Car access",
+            "kind": "other",
+            "units": "%",
+            "resolutions": [],
+            "aggregate": null,
+            "display": {
+              "format": "percent",
+              "precision": 0,
+              "chart": null,
+              "y_min": null
+            },
+            "retired": null
+          },
+          {
+            "id": "hpi-active-commuting",
+            "label": "Walking, biking or transit to work",
+            "kind": "other",
+            "units": "%",
+            "resolutions": [],
+            "aggregate": null,
+            "display": {
+              "format": "percent",
+              "precision": 0,
+              "chart": null,
+              "y_min": null
+            },
+            "retired": null
+          },
+          {
+            "id": "hpi-homeownership",
+            "label": "Homeownership",
+            "kind": "other",
+            "units": "%",
+            "resolutions": [],
+            "aggregate": null,
+            "display": {
+              "format": "percent",
+              "precision": 0,
+              "chart": null,
+              "y_min": null
+            },
+            "retired": null
+          },
+          {
+            "id": "hpi-housing-habitability",
+            "label": "Complete kitchens and plumbing",
+            "kind": "other",
+            "units": "%",
+            "resolutions": [],
+            "aggregate": null,
+            "display": {
+              "format": "percent",
+              "precision": 0,
+              "chart": null,
+              "y_min": null
+            },
+            "retired": null
+          },
+          {
+            "id": "hpi-uncrowded-housing",
+            "label": "Uncrowded housing",
+            "kind": "other",
+            "units": "%",
+            "resolutions": [],
+            "aggregate": null,
+            "display": {
+              "format": "percent",
+              "precision": 0,
+              "chart": null,
+              "y_min": null
+            },
+            "retired": null
+          },
+          {
+            "id": "hpi-homeowner-cost-burden",
+            "label": "Low-income homeowners with severe housing costs",
+            "kind": "other",
+            "units": "%",
+            "resolutions": [],
+            "aggregate": null,
+            "display": {
+              "format": "percent",
+              "precision": 0,
+              "chart": null,
+              "y_min": null
+            },
+            "retired": null
+          },
+          {
+            "id": "hpi-renter-cost-burden",
+            "label": "Low-income renters with severe housing costs",
+            "kind": "other",
+            "units": "%",
+            "resolutions": [],
+            "aggregate": null,
+            "display": {
+              "format": "percent",
+              "precision": 0,
+              "chart": null,
+              "y_min": null
+            },
+            "retired": null
+          },
+          {
+            "id": "hpi-insured-adults",
+            "label": "Adults with health insurance",
+            "kind": "other",
+            "units": "%",
+            "resolutions": [],
+            "aggregate": null,
+            "display": {
+              "format": "percent",
+              "precision": 0,
+              "chart": null,
+              "y_min": null
+            },
+            "retired": null
+          },
+          {
+            "id": "hpi-pm25",
+            "label": "Fine particles (PM2.5)",
+            "kind": "other",
+            "units": "µg/m³",
+            "resolutions": [],
+            "aggregate": null,
+            "display": {
+              "format": "number",
+              "precision": 1,
+              "chart": null,
+              "y_min": null
+            },
+            "retired": null
+          },
+          {
+            "id": "hpi-ozone",
+            "label": "Ozone",
+            "kind": "other",
+            "units": "ppm",
+            "resolutions": [],
+            "aggregate": null,
+            "display": {
+              "format": "number",
+              "precision": 3,
+              "chart": null,
+              "y_min": null
+            },
+            "retired": null
+          },
+          {
+            "id": "hpi-diesel-pm",
+            "label": "Diesel particulate matter",
+            "kind": "other",
+            "units": "tons/year",
+            "resolutions": [],
+            "aggregate": null,
+            "display": {
+              "format": "number",
+              "precision": 2,
+              "chart": null,
+              "y_min": null
+            },
+            "retired": null
+          },
+          {
+            "id": "hpi-drinking-water",
+            "label": "Drinking water contaminants",
+            "kind": "other",
+            "units": "index",
+            "resolutions": [],
+            "aggregate": null,
+            "display": {
+              "format": "number",
+              "precision": 0,
+              "chart": null,
+              "y_min": null
+            },
+            "retired": null
+          },
+          {
+            "id": "hpi-park-access",
+            "label": "Park access",
+            "kind": "other",
+            "units": "%",
+            "resolutions": [],
+            "aggregate": null,
+            "display": {
+              "format": "percent",
+              "precision": 0,
+              "chart": null,
+              "y_min": null
+            },
+            "retired": null
+          },
+          {
+            "id": "hpi-tree-canopy",
+            "label": "Tree canopy",
+            "kind": "other",
+            "units": "%",
+            "resolutions": [],
+            "aggregate": null,
+            "display": {
+              "format": "percent",
+              "precision": 0,
+              "chart": null,
+              "y_min": null
+            },
+            "retired": null
+          },
+          {
+            "id": "hpi-retail-density",
+            "label": "Shops and services nearby",
+            "kind": "other",
+            "units": "jobs per acre",
+            "resolutions": [],
+            "aggregate": null,
+            "display": {
+              "format": "number",
+              "precision": 1,
+              "chart": null,
+              "y_min": null
+            },
+            "retired": null
+          },
+          {
+            "id": "hpi-population",
+            "label": "Population",
+            "kind": "other",
+            "units": "people",
+            "resolutions": [],
+            "aggregate": null,
+            "display": {
+              "format": "number",
+              "precision": 0,
+              "chart": null,
+              "y_min": null
+            },
+            "retired": null
+          },
+          {
+            "id": "hpi-group-quarters",
+            "label": "Living in group quarters",
+            "kind": "other",
+            "units": "%",
+            "resolutions": [],
+            "aggregate": null,
+            "display": {
+              "format": "percent",
+              "precision": 0,
+              "chart": null,
+              "y_min": null
+            },
+            "retired": null
+          },
+          {
+            "id": "hpi-hispanic-latino",
+            "label": "Hispanic or Latino",
+            "kind": "other",
+            "units": "%",
+            "resolutions": [],
+            "aggregate": null,
+            "display": {
+              "format": "percent",
+              "precision": 0,
+              "chart": null,
+              "y_min": null
+            },
+            "retired": null
+          },
+          {
+            "id": "hpi-white",
+            "label": "White",
+            "kind": "other",
+            "units": "%",
+            "resolutions": [],
+            "aggregate": null,
+            "display": {
+              "format": "percent",
+              "precision": 0,
+              "chart": null,
+              "y_min": null
+            },
+            "retired": null
+          },
+          {
+            "id": "hpi-black",
+            "label": "Black",
+            "kind": "other",
+            "units": "%",
+            "resolutions": [],
+            "aggregate": null,
+            "display": {
+              "format": "percent",
+              "precision": 0,
+              "chart": null,
+              "y_min": null
+            },
+            "retired": null
+          },
+          {
+            "id": "hpi-asian",
+            "label": "Asian",
+            "kind": "other",
+            "units": "%",
+            "resolutions": [],
+            "aggregate": null,
+            "display": {
+              "format": "percent",
+              "precision": 0,
+              "chart": null,
+              "y_min": null
+            },
+            "retired": null
+          },
+          {
+            "id": "hpi-multiracial",
+            "label": "Two or more races",
+            "kind": "other",
+            "units": "%",
+            "resolutions": [],
+            "aggregate": null,
+            "display": {
+              "format": "percent",
+              "precision": 0,
+              "chart": null,
+              "y_min": null
+            },
+            "retired": null
+          },
+          {
+            "id": "hpi-american-indian",
+            "label": "American Indian and Alaska Native",
+            "kind": "other",
+            "units": "%",
+            "resolutions": [],
+            "aggregate": null,
+            "display": {
+              "format": "percent",
+              "precision": 0,
+              "chart": null,
+              "y_min": null
+            },
+            "retired": null
+          },
+          {
+            "id": "hpi-pacific-islander",
+            "label": "Pacific Islander",
+            "kind": "other",
+            "units": "%",
+            "resolutions": [],
+            "aggregate": null,
+            "display": {
+              "format": "percent",
+              "precision": 0,
+              "chart": null,
+              "y_min": null
+            },
+            "retired": null
+          },
+          {
+            "id": "hpi-other-race",
+            "label": "Another race",
+            "kind": "other",
+            "units": "%",
+            "resolutions": [],
+            "aggregate": null,
+            "display": {
+              "format": "percent",
+              "precision": 0,
+              "chart": null,
+              "y_min": null
             },
             "retired": null
           }
@@ -829,7 +1524,8 @@
             "display": {
               "precision": 1,
               "chart": "bar",
-              "y_min": 0
+              "y_min": 0,
+              "format": null
             },
             "retired": null
           },
@@ -845,7 +1541,8 @@
             "display": {
               "precision": 1,
               "chart": "bar",
-              "y_min": 0
+              "y_min": 0,
+              "format": null
             },
             "retired": null
           },
@@ -861,7 +1558,8 @@
             "display": {
               "precision": 1,
               "chart": "bar",
-              "y_min": 0
+              "y_min": 0,
+              "format": null
             },
             "retired": null
           },
@@ -877,7 +1575,8 @@
             "display": {
               "precision": 1,
               "chart": "bar",
-              "y_min": 0
+              "y_min": 0,
+              "format": null
             },
             "retired": null
           },
@@ -893,7 +1592,8 @@
             "display": {
               "precision": 1,
               "chart": "bar",
-              "y_min": 0
+              "y_min": 0,
+              "format": null
             },
             "retired": null
           },
@@ -909,7 +1609,8 @@
             "display": {
               "precision": 1,
               "chart": "bar",
-              "y_min": 0
+              "y_min": 0,
+              "format": null
             },
             "retired": null
           },
@@ -925,7 +1626,8 @@
             "display": {
               "precision": 1,
               "chart": "bar",
-              "y_min": 0
+              "y_min": 0,
+              "format": null
             },
             "retired": null
           },
@@ -941,7 +1643,8 @@
             "display": {
               "precision": 1,
               "chart": "bar",
-              "y_min": 0
+              "y_min": 0,
+              "format": null
             },
             "retired": null
           },
@@ -957,7 +1660,8 @@
             "display": {
               "precision": 1,
               "chart": "line",
-              "y_min": 0
+              "y_min": 0,
+              "format": null
             },
             "retired": null
           }
@@ -990,7 +1694,8 @@
             "display": {
               "precision": null,
               "chart": "line",
-              "y_min": null
+              "y_min": null,
+              "format": null
             },
             "retired": null
           },
@@ -1006,7 +1711,8 @@
             "display": {
               "precision": null,
               "chart": "line",
-              "y_min": null
+              "y_min": null,
+              "format": null
             },
             "retired": null
           },
@@ -1022,7 +1728,8 @@
             "display": {
               "precision": null,
               "chart": "line",
-              "y_min": null
+              "y_min": null,
+              "format": null
             },
             "retired": null
           },
@@ -1038,7 +1745,8 @@
             "display": {
               "precision": null,
               "chart": "line",
-              "y_min": null
+              "y_min": null,
+              "format": null
             },
             "retired": null
           }
