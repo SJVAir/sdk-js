@@ -140,3 +140,23 @@ for (const [name, call] of rows) {
     }
   });
 }
+
+// The server answers 400 "Malformed request." to a write without a Content-Type
+// it can parse, and to an empty JSON body.
+for (const [name, call] of rows) {
+  Deno.test(`a write sends a JSON body and its Content-Type: ${name}`, async () => {
+    const stub = stubFetch();
+    try {
+      await call().catch(() => {});
+      const { init } = stub.calls[0];
+      if ((init.method ?? "GET") === "GET") return;
+      assertEquals(
+        new Headers(init.headers).get("content-type"),
+        "application/json",
+      );
+      assertEquals(typeof JSON.parse(String(init.body)), "object");
+    } finally {
+      stub.restore();
+    }
+  });
+}
