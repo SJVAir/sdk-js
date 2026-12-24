@@ -1,4 +1,9 @@
-import { assert, assertEquals, assertRejects } from "@std/assert";
+import {
+  assert,
+  assertEquals,
+  assertNotEquals,
+  assertRejects,
+} from "@std/assert";
 import type { RequestOptions } from "$http";
 import { stubFetch } from "../http/fetch_stub_test_utils.ts";
 import { getAirAlerts } from "./air-alerts.ts";
@@ -135,6 +140,27 @@ for (const [name, call] of rows) {
       );
       assertEquals((error as Error).name, "AbortError");
       assert(stub.calls.length >= 1);
+    } finally {
+      stub.restore();
+    }
+  });
+}
+
+// The server answers 400 "Malformed request." to a write without a Content-Type
+// it can parse, and to an empty JSON body.
+const reads = ["getAirAlerts", "getUserDetails", "getSubscriptions"];
+for (const [name, call] of rows.filter(([name]) => !reads.includes(name))) {
+  Deno.test(`a write sends a JSON body and its Content-Type: ${name}`, async () => {
+    const stub = stubFetch();
+    try {
+      await call().catch(() => {});
+      const { init } = stub.calls[0];
+      assertNotEquals(init.method ?? "GET", "GET");
+      assertEquals(
+        new Headers(init.headers).get("content-type"),
+        "application/json",
+      );
+      assertEquals(typeof JSON.parse(String(init.body)), "object");
     } finally {
       stub.restore();
     }

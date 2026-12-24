@@ -30,7 +30,7 @@ import type { RequestOptions } from "$http";
 import { authHeaders } from "./auth_headers.ts";
 
 /**
- * Prompts the server to send a phone verification email.
+ * Prompts the server to send a phone verification code by SMS.
  *
  * @param apiToken Optional. Without it, the call relies on the session
  *   cookie; a missing sign-in surfaces as the server's 401/403.
@@ -44,7 +44,12 @@ export async function sendPhoneVerification(
     url: "account/phone",
     init: {
       method: "POST",
-      headers: authHeaders(apiToken),
+      headers: authHeaders(apiToken, {
+        "Accept": "application/json",
+        "Content-Type": "application/json",
+      }),
+      // The server can't parse a write with no Content-Type or an empty body.
+      body: "{}",
     },
     options,
   });

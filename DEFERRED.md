@@ -76,6 +76,16 @@ None open.
   **Revisit when** a caller needs to filter tracts by another percentile or by
   an exact or strict comparison.
 
+- **Every methane source, and a source's older plumes.** _Deferred 2026-12-24
+  (methane plumes spec,
+  `docs/superpowers/specs/2026-12-24-methane-plumes-design.md`)._
+  `emissions/methane/geojson/` and `emissions/methane/sources/<id>/plumes/`
+  serve the Facility Emissions explorer's own maps. Maps built on the SDK show
+  only each recent source's newest plume, and link to the explorer for the rest
+  (the user, 2026-12-23).
+
+  **Revisit when** an app needs the older sources or plumes itself.
+
 ## Behavior
 
 - **Responses aren't checked against their schemas.** _Deferred 2026-10-19._ SDK
@@ -105,13 +115,6 @@ None open.
 
 ## Packaging and docs
 
-- **A `LICENSE` file.** _Found 2026-12-14 (a dashboard license check has made an
-  exception for it since 2026-10-26)._ `deno.json` says MIT, but the package has
-  no license text, so apps that list their third-party licenses have none to
-  show for it.
-
-  **Revisit with** the next release.
-
 - **`deno doc --lint` errors.** _Noted 2026-11-04; recounted 2026-12-14._ It
   reports 411 on `mod.ts` (Deno 2.9.7): 366 public types that refer to something
   not exported, mostly their Zod schemas, and 45 missing comments. Publishing
@@ -124,6 +127,17 @@ None open.
 
 Minor findings from reviews, left for later. Each is small and safe to pick up
 any time.
+
+- **The shared GeoJSON point type is loose.** _Found 2026-12-24 (review of the
+  methane module)._ `geoJSONPointSchema` (`lib/schema.ts`) infers `type` as any
+  literal and `coordinates` as `number[]`, so a feature that uses it (HMS fire,
+  the spray notices) can't be assigned to a GeoJSON type without a cast. The
+  methane sources declare their own exact point. Tightening the shared one
+  changes other modules' types, so code that builds them by hand may need
+  changes.
+
+  **Revisit when** someone next works on a module that uses it, or a caller has
+  to cast.
 
 - **Small follow-ups from the pesticide map reviews.** _Deferred 2026-11-16
   (final reviews of sdk-js #65 and #66, graded minor)._
@@ -178,11 +192,6 @@ any time.
   `ChangePasswordConfig` now gets the union return type. No app does.
 
   **Revisit if** a caller like that appears.
-
-- **The `dev` task in `deno.json` runs a `main.ts` that doesn't exist.** _Found
-  2026-12-14._
-
-  **Revisit with** the next change to `deno.json`.
 
 ## Dropped
 

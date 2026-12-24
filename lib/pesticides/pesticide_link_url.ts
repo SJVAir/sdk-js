@@ -19,6 +19,7 @@
  *
  * @module
  */
+import { appendLinkParams } from "../link_params.ts";
 import type {
   AerialGroundFilter,
   PesticideLinkKey,
@@ -86,12 +87,9 @@ export function pesticideLinkUrl(
   id: string,
   values: PesticideLinkValues = {},
 ): string {
-  let url = meta.links[link].replaceAll("{id}", encodeURIComponent(id));
-  for (const { param, from } of meta.link_params[link]) {
-    const value = values[from];
-    if (value === undefined || value === null || value === "") continue;
-    url += url.includes("?") ? "&" : "?";
-    url += `${encodeURIComponent(param)}=${encodeURIComponent(String(value))}`;
-  }
-  return url;
+  return appendLinkParams(
+    meta.links[link].replaceAll("{id}", encodeURIComponent(id)),
+    meta.link_params[link],
+    values,
+  );
 }

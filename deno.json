@@ -1,11 +1,8 @@
 {
   "name": "@sjvair/sdk",
-  "version": "5.5.0",
+  "version": "5.6.0",
   "license": "MIT",
   "exclude": [".worktrees/"],
-  "tasks": {
-    "dev": "deno run --watch main.ts"
-  },
   "publish": {
     "exclude": [
       "**/*_test.ts",
@@ -50,6 +47,11 @@
     "./datetime/get_valid_date_range": "./lib/datetime/get_valid_date_range.ts",
     "./datetime/pacific": "./lib/datetime/pacific.ts",
     "./datetime/to_api_timestamp": "./lib/datetime/to_api_timestamp.ts",
+    "./emissions": "./lib/emissions/mod.ts",
+    "./emissions/get_emissions_meta": "./lib/emissions/get_emissions_meta.ts",
+    "./emissions/get_recent_methane_sources": "./lib/emissions/get_recent_methane_sources.ts",
+    "./emissions/methane_link_url": "./lib/emissions/methane_link_url.ts",
+    "./emissions/types": "./lib/emissions/types.ts",
     "./forecasts": "./lib/forecasts/mod.ts",
     "./forecasts/get_forecast_for_place": "./lib/forecasts/get_forecast_for_place.ts",
     "./forecasts/get_forecasts": "./lib/forecasts/get_forecasts.ts",

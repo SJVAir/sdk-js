@@ -7,6 +7,8 @@ import { getCalEnviroScreenTract } from "./calenviroscreen/get_calenviroscreen_t
 import { getCalHeatScoreMeta } from "./calheatscore/get_calheatscore_meta.ts";
 import { getCalHeatScores } from "./calheatscore/get_calheatscores.ts";
 import { getHeatForPlace } from "./calheatscore/get_heat_for_place.ts";
+import { getEmissionsMeta } from "./emissions/get_emissions_meta.ts";
+import { getRecentMethaneSources } from "./emissions/get_recent_methane_sources.ts";
 import { getForecastForPlace } from "./forecasts/get_forecast_for_place.ts";
 import { getForecasts } from "./forecasts/get_forecasts.ts";
 import { getForecastsMeta } from "./forecasts/get_forecasts_meta.ts";
@@ -110,6 +112,8 @@ const archive = {
 
 const rows: Array<[string, (options: RequestOptions) => Promise<unknown>]> = [
   ["getCollocationSites", (o) => getCollocationSites(o)],
+  ["getEmissionsMeta", (o) => getEmissionsMeta(o)],
+  ["getRecentMethaneSources", (o) => getRecentMethaneSources(undefined, o)],
   ["getHMSFire", (o) => getHMSFire(undefined, o)],
   ["getHMSFireById", (o) => getHMSFireById("x", o)],
   ["getHMSSmoke", (o) => getHMSSmoke(undefined, o)],
