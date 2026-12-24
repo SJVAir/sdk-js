@@ -1,5 +1,32 @@
 # Changelog
 
+## 5.6.0 (2026-12-24)
+
+The methane calls need a server running
+[sjvair.com #377](https://github.com/SJVAir/sjvair.com/pull/377); they fail
+against www.sjvair.com until it is deployed. The phone verification fix needs no
+server change. Additive, no code changes needed to upgrade from 5.5.
+
+### Added
+
+- `@sjvair/sdk/emissions`: Carbon Mapper's methane sources with a plume in the
+  last 12 months.
+  - `getRecentMethaneSources(query)`: the sources as GeoJSON points, each with
+    its newest plume (image, box, date and rate). Filter by `region`, by
+    `lat`/`lng`/`radius`, and by `sector`.
+  - `getEmissionsMeta()`: the sector groups' labels and colors, the credit that
+    must be shown with the data, the window's label and the explorer links.
+  - `methaneLinkUrl(methane, link, values)`: fills a link to the Facility
+    Emissions explorer. The explorer asks signed-out visitors to sign in.
+  - The types `RecentMethaneSourceCollection`, `RecentMethaneSourcesQuery`,
+    `MethanePlume`, `MethaneMeta`, `MethaneGroup` and their kin.
+- A `LICENSE` file with the MIT text.
+
+### Fixed
+
+- `sendPhoneVerification()` failed with a 400 "Malformed request.", so no code
+  was sent. It now sends a JSON body with its `Content-Type`.
+
 ## 5.5.0 (2026-12-16)
 
 Describes a key that sjvair.com
