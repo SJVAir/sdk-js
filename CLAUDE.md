@@ -26,6 +26,19 @@ widget. The server is sjvair.com.
 - **Don't turn on the account test (`TEST_ACCOUNTS=1`) against a shared server
   without asking.** It registers a user, sends a real text to `TEST_PHONE`, and
   deletes the user.
+- **No flakes** _(the user, 2026-12-16: "if there was an error, fix the
+  error")_. A test that fails only under load or only sometimes has a real
+  cause: find it and fix it. Don't rerun, retry or defer it. Raise a time limit
+  only when the work is measured to need it; a limit that hides a hang is not a
+  fix. This includes CI reruns (`gh run rerun --failed`).
+- **Check before designing** _(the user, 2026-12-17)_. Before proposing any
+  option, read the code it touches in every repo involved (other repos
+  read-only) and say what you checked. Before stating what exists, read it.
+- **Don't design around breaking another SJVAir repo** _(the user, 2026-12-17)_.
+  The user owns them all and updates and releases them together. A new message
+  key, option or changed signature is fine: put things where they belong
+  (map-sdk names its own presets' labels), list the change in the release notes,
+  and tell the coordinator, so the other repo adopts it in its own session.
 - **This repo is public.** Don't describe an unfixed security problem in it. Ask
   the user where it goes.
 
@@ -69,7 +82,7 @@ deno test --allow-net --allow-env --env-file lib/monitors/mod_test.ts
 TEST_REMOTE=1 deno test --allow-net --allow-env --env-file
 ```
 
-Twenty-one test files need no server; `docs/working-notes.md` has the command
+Twenty-nine test files need no server; `docs/working-notes.md` has the command
 that runs them all.
 
 For the rest, copy `.env.template` to `.env` and fill in:

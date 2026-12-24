@@ -76,6 +76,16 @@ None open.
   **Revisit when** a caller needs to filter tracts by another percentile or by
   an exact or strict comparison.
 
+- **Every methane source, and a source's older plumes.** _Deferred 2026-12-24
+  (methane plumes spec,
+  `docs/superpowers/specs/2026-12-24-methane-plumes-design.md`)._
+  `emissions/methane/geojson/` and `emissions/methane/sources/<id>/plumes/`
+  serve the Facility Emissions explorer's own maps. Maps built on the SDK show
+  only each recent source's newest plume, and link to the explorer for the rest
+  (the user, 2026-12-23).
+
+  **Revisit when** an app needs the older sources or plumes itself.
+
 ## Behavior
 
 - **Responses aren't checked against their schemas.** _Deferred 2026-10-19._ SDK
@@ -104,13 +114,6 @@ None open.
   CSRF header needs a review first.
 
 ## Packaging and docs
-
-- **A `LICENSE` file.** _Found 2026-12-14 (a dashboard license check has made an
-  exception for it since 2026-10-26)._ `deno.json` says MIT, but the package has
-  no license text, so apps that list their third-party licenses have none to
-  show for it.
-
-  **Revisit with** the next release.
 
 - **`deno doc --lint` errors.** _Noted 2026-11-04; recounted 2026-12-14._ It
   reports 411 on `mod.ts` (Deno 2.9.7): 366 public types that refer to something
@@ -178,11 +181,6 @@ any time.
   `ChangePasswordConfig` now gets the union return type. No app does.
 
   **Revisit if** a caller like that appears.
-
-- **The `dev` task in `deno.json` runs a `main.ts` that doesn't exist.** _Found
-  2026-12-14._
-
-  **Revisit with** the next change to `deno.json`.
 
 ## Dropped
 

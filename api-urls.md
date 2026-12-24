@@ -77,9 +77,17 @@ tract records
 
 ## Emissions
 
-- [ ] `/api/2.0/emissions/` (and everything under it: facilities, dairies,
-      wells, schools, methane, places, districts, areas, years) <- Not wrapped
-      yet: no client uses it; comes with the widget or map layer that needs it
+Recent methane plumes, with their labels, colors, credit and explorer links
+
+- [x] `/api/2.0/emissions/meta/`
+- [x] `/api/2.0/emissions/methane/recent/` (`?region=`, or `?lat=&lng=&radius=`;
+      `?buffer=`, `?sector=`)
+- [ ] `/api/2.0/emissions/methane/geojson/` and
+      `/api/2.0/emissions/methane/sources/<source_id>/plumes/` <- Not wrapped:
+      deferred 2026-12-24, no caller yet
+- [ ] `/api/2.0/emissions/` (and everything else under it: facilities, dairies,
+      wells, schools, places, districts, areas, years) <- Not wrapped yet: no
+      client uses it; comes with the widget or map layer that needs it
 
 ## Forecasts
 
