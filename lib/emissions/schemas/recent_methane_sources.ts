@@ -1,5 +1,4 @@
 import * as z from "zod";
-import { type GeoJSONPointSchema, geoJSONPointSchema } from "../../schema.ts";
 import {
   type MethaneGroupSchema,
   methaneGroupSchema,
@@ -10,7 +9,10 @@ export interface MethanePlumeSchema extends
     /** The plume image's absolute URL, or null when none is stored */
     image_url: z.ZodNullable<z.ZodString>;
     /** The box the image covers, as `[west, south, east, north]` degrees */
-    bbox: z.ZodTuple<[z.ZodNumber, z.ZodNumber, z.ZodNumber, z.ZodNumber]>;
+    bbox: z.ZodTuple<
+      [z.ZodNumber, z.ZodNumber, z.ZodNumber, z.ZodNumber],
+      null
+    >;
     /** The day the plume was seen (`YYYY-MM-DD`) */
     date: z.ZodString;
     /** This plume's own rate in kg/h, or null when not estimated */
@@ -80,8 +82,11 @@ export interface RecentMethaneSourceFeatureSchema extends
     type: z.ZodLiteral<"Feature">;
     /** The source's id */
     id: z.ZodString;
-    /** The source's location */
-    geometry: GeoJSONPointSchema;
+    /** The source's location, as `[longitude, latitude]` */
+    geometry: z.ZodObject<{
+      type: z.ZodLiteral<"Point">;
+      coordinates: z.ZodTuple<[z.ZodNumber, z.ZodNumber], null>;
+    }>;
     properties: RecentMethaneSourcePropertiesSchema;
   }> {}
 
@@ -89,7 +94,10 @@ export const recentMethaneSourceFeatureSchema:
   RecentMethaneSourceFeatureSchema = z.object({
     type: z.literal("Feature"),
     id: z.string(),
-    geometry: geoJSONPointSchema,
+    geometry: z.object({
+      type: z.literal("Point"),
+      coordinates: z.tuple([z.number(), z.number()]),
+    }),
     properties: recentMethaneSourcePropertiesSchema,
   });
 

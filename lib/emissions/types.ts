@@ -70,8 +70,8 @@ export type RecentMethaneSourceCollection = zinfer<
 export type RecentMethaneSourcesArea =
   | {
     /**
-     * A region's id: a county, community, ZIP code, school district or census
-     * tract
+     * A region's id: a county, community (AB 617 ones included), ZIP code,
+     * school district or census tract
      */
     region: string;
     /** Widens the region by this many miles */
@@ -92,11 +92,12 @@ export type RecentMethaneSourcesArea =
     region?: never;
   }
   | {
-    region?: never;
+    /** A region's id, or undefined for the whole Valley */
+    region?: string;
     lat?: never;
     lng?: never;
     radius?: never;
-    /** Only with an area: the server ignores it otherwise */
+    /** Needs a region that is set, or a point: the server ignores it alone */
     buffer?: never;
   };
 

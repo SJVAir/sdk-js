@@ -128,6 +128,17 @@ None open.
 Minor findings from reviews, left for later. Each is small and safe to pick up
 any time.
 
+- **The shared GeoJSON point type is loose.** _Found 2026-12-24 (review of the
+  methane module)._ `geoJSONPointSchema` (`lib/schema.ts`) infers `type` as any
+  literal and `coordinates` as `number[]`, so a feature that uses it (HMS fire,
+  the spray notices) can't be assigned to a GeoJSON type without a cast. The
+  methane sources declare their own exact point. Tightening the shared one
+  changes other modules' types, so code that builds them by hand may need
+  changes.
+
+  **Revisit when** someone next works on a module that uses it, or a caller has
+  to cast.
+
 - **Small follow-ups from the pesticide map reviews.** _Deferred 2026-11-16
   (final reviews of sdk-js #65 and #66, graded minor)._
   - `CHANGELOG.md`'s Added entry for `getActivePesticideNotices` doesn't list

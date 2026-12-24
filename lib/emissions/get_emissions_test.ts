@@ -6,7 +6,11 @@ import recent from "./fixtures/recent_methane_sources.json" with {
 };
 import { getEmissionsMeta } from "./get_emissions_meta.ts";
 import { getRecentMethaneSources } from "./get_recent_methane_sources.ts";
-import type { RecentMethaneSourcesQuery } from "./types.ts";
+import type {
+  MethaneGroup,
+  RecentMethaneSourceCollection,
+  RecentMethaneSourcesQuery,
+} from "./types.ts";
 
 async function sentQuery(
   query?: RecentMethaneSourcesQuery,
@@ -88,4 +92,23 @@ Deno.test("getRecentMethaneSources' type takes one area, and a buffer only with 
   check({ buffer: 3 });
   // @ts-expect-error the server takes 1, 3 or 5 miles
   check({ lat: 1, lng: 2, radius: 2 });
+});
+
+Deno.test("a query can be built from an optional region", async () => {
+  const build = (region?: string, sector?: MethaneGroup) =>
+    sentQuery({ region, sector });
+  assertEquals(await build(), []);
+  assertEquals(await build("abc", "waste"), [
+    ["region", "abc"],
+    ["sector", "waste"],
+  ]);
+});
+
+Deno.test("a source's types fit a GeoJSON point and a map's image box", () => {
+  const [source] = (recent as RecentMethaneSourceCollection).features;
+  const geometry: { type: "Point"; coordinates: [number, number] } =
+    source.geometry;
+  const bbox: [number, number, number, number] = source.properties.plume.bbox;
+  assertEquals(geometry.coordinates, [-121.18782, 37.87879]);
+  assertEquals(bbox, [-121.20599, 37.86013, -121.16669, 37.89115]);
 });
