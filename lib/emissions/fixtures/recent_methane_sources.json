@@ -1,0 +1,823 @@
+{
+  "type": "FeatureCollection",
+  "properties": {
+    "sources": 22,
+    "imported": "2026-10-19"
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "dhc7v",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -121.18782,
+          37.87879
+        ]
+      },
+      "properties": {
+        "id": "dhc7v",
+        "name": "CH4_6A_1000m_-121.18782_37.87879",
+        "group": "waste",
+        "sector": "Waste, water & recycling",
+        "rate": 1727.692895876879,
+        "unc": 574.2148029732832,
+        "rate_text": "1,728 ± 574 kg/h",
+        "persistence": 0.9230769230769231,
+        "obs": 26,
+        "det": 24,
+        "county": "San Joaquin County",
+        "plume": {
+          "image_url": "http://127.0.0.1:8000/media/emissions/methane-plumes/2026/08/tan20260804t202257c52s4001-A.png",
+          "bbox": [
+            -121.20599,
+            37.86013,
+            -121.16669,
+            37.89115
+          ],
+          "date": "2026-08-04",
+          "rate": 697.2585759045201,
+          "unc": 144.1987445946257,
+          "rate_text": "697 ± 144 kg/h"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "zyra5",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -120.11355,
+          36.01298
+        ]
+      },
+      "properties": {
+        "id": "zyra5",
+        "name": "CH4_6A_1000m_-120.11355_36.01298",
+        "group": "waste",
+        "sector": "Waste, water & recycling",
+        "rate": 96.3926506731149,
+        "unc": 37.20733960093616,
+        "rate_text": "96 ± 37 kg/h",
+        "persistence": 0.45454545454545453,
+        "obs": 11,
+        "det": 5,
+        "county": "Kings County",
+        "plume": {
+          "image_url": "http://127.0.0.1:8000/media/emissions/methane-plumes/2026/03/tan20260307t200748c74s4001-A.png",
+          "bbox": [
+            -120.13382,
+            35.99326,
+            -120.09515,
+            36.02454
+          ],
+          "date": "2026-03-07",
+          "rate": 262.02386887262685,
+          "unc": 93.13265367803933,
+          "rate_text": "262 ± 93 kg/h"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "x955h",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.4545,
+          35.20514
+        ]
+      },
+      "properties": {
+        "id": "x955h",
+        "name": "CH4_6A_1000m_-119.45450_35.20514",
+        "group": "waste",
+        "sector": "Waste, water & recycling",
+        "rate": 17.900485696936183,
+        "unc": 6.600312171099548,
+        "rate_text": "18 ± 7 kg/h",
+        "persistence": 0.1,
+        "obs": 60,
+        "det": 6,
+        "county": "Kern County",
+        "plume": {
+          "image_url": "http://127.0.0.1:8000/media/emissions/methane-plumes/2026/08/tan20260823t200909c63s4001-B.png",
+          "bbox": [
+            -119.47394,
+            35.19046,
+            -119.43598,
+            35.22175
+          ],
+          "date": "2026-08-23",
+          "rate": 194.02758768662483,
+          "unc": 79.38115120175007,
+          "rate_text": "194 ± 79 kg/h"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ekt4a",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.32051,
+          35.90111
+        ]
+      },
+      "properties": {
+        "id": "ekt4a",
+        "name": "CH4_4B_250m_-119.32051_35.90111",
+        "group": "livestock",
+        "sector": "Dairies & livestock",
+        "rate": 384.82346039759324,
+        "unc": 125.65570853073547,
+        "rate_text": "385 ± 126 kg/h",
+        "persistence": 1.0,
+        "obs": 3,
+        "det": 3,
+        "county": "Tulare County",
+        "plume": {
+          "image_url": "http://127.0.0.1:8000/media/emissions/methane-plumes/2026/04/tan20260416t200112c89s4001-D.png",
+          "bbox": [
+            -119.3388,
+            35.88405,
+            -119.30051,
+            35.91507
+          ],
+          "date": "2026-04-16",
+          "rate": 527.7324414831077,
+          "unc": 206.28578084118482,
+          "rate_text": "528 ± 206 kg/h"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "yfxvv",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.60081,
+          35.27811
+        ]
+      },
+      "properties": {
+        "id": "yfxvv",
+        "name": "CH4_1B2_250m_-119.60081_35.27811",
+        "group": "oil-gas",
+        "sector": "Oil & gas",
+        "rate": 165.55725961739392,
+        "unc": 52.798848565846285,
+        "rate_text": "166 ± 53 kg/h",
+        "persistence": 0.6304347826086957,
+        "obs": 46,
+        "det": 29,
+        "county": "Kern County",
+        "plume": {
+          "image_url": "http://127.0.0.1:8000/media/emissions/methane-plumes/2026/08/tan20260809t201007c51s4001-A.png",
+          "bbox": [
+            -119.61989,
+            35.26126,
+            -119.58157,
+            35.29254
+          ],
+          "date": "2026-08-09",
+          "rate": 231.59713395152158,
+          "unc": 63.247184877262406,
+          "rate_text": "232 ± 63 kg/h"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "3gd9f",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.44129,
+          36.07374
+        ]
+      },
+      "properties": {
+        "id": "3gd9f",
+        "name": "CH4_4B_250m_-119.44129_36.07374",
+        "group": "livestock",
+        "sector": "Dairies & livestock",
+        "rate": 173.10439382988858,
+        "unc": 69.95104754858049,
+        "rate_text": "173 ± 70 kg/h",
+        "persistence": 0.6,
+        "obs": 15,
+        "det": 9,
+        "county": "Tulare County",
+        "plume": {
+          "image_url": "http://127.0.0.1:8000/media/emissions/methane-plumes/2026/04/tan20260416t200112c89s4001-E.png",
+          "bbox": [
+            -119.46147,
+            36.05551,
+            -119.42276,
+            36.08679
+          ],
+          "date": "2026-04-16",
+          "rate": 272.5776137494692,
+          "unc": 182.62057029779965,
+          "rate_text": "273 ± 183 kg/h"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "gykes",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.74318,
+          35.4807
+        ]
+      },
+      "properties": {
+        "id": "gykes",
+        "name": "CH4_1B2_250m_-119.74318_35.48070",
+        "group": "oil-gas",
+        "sector": "Oil & gas",
+        "rate": 20.51350302071914,
+        "unc": 8.732578454786546,
+        "rate_text": "21 ± 9 kg/h",
+        "persistence": 0.21428571428571427,
+        "obs": 28,
+        "det": 6,
+        "county": "Kern County",
+        "plume": {
+          "image_url": "http://127.0.0.1:8000/media/emissions/methane-plumes/2026/06/tan20260603t201251c84s4001-H.png",
+          "bbox": [
+            -119.75982,
+            35.45547,
+            -119.66741,
+            35.53044
+          ],
+          "date": "2026-06-03",
+          "rate": 249.19395591994723,
+          "unc": 114.18535151796347,
+          "rate_text": "249 ± 114 kg/h"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "tffkc",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.78892,
+          35.44158
+        ]
+      },
+      "properties": {
+        "id": "tffkc",
+        "name": "CH4_1B2_250m_-119.78892_35.44158",
+        "group": "oil-gas",
+        "sector": "Oil & gas",
+        "rate": 188.12743161182965,
+        "unc": 52.70064164633756,
+        "rate_text": "188 ± 53 kg/h",
+        "persistence": 1.0,
+        "obs": 2,
+        "det": 2,
+        "county": "Kern County",
+        "plume": {
+          "image_url": "http://127.0.0.1:8000/media/emissions/methane-plumes/2026/06/tan20260603t201251c84s4001-A.png",
+          "bbox": [
+            -119.80789,
+            35.42365,
+            -119.76983,
+            35.45466
+          ],
+          "date": "2026-06-03",
+          "rate": 161.88126586950077,
+          "unc": 74.98242257110456,
+          "rate_text": "162 ± 75 kg/h"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "hq9ap",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.60353,
+          35.28058
+        ]
+      },
+      "properties": {
+        "id": "hq9ap",
+        "name": "CH4_1B2_250m_-119.60353_35.28058",
+        "group": "oil-gas",
+        "sector": "Oil & gas",
+        "rate": 29.098604665158298,
+        "unc": 9.254380979478487,
+        "rate_text": "29 ± 9 kg/h",
+        "persistence": 0.24324324324324326,
+        "obs": 37,
+        "det": 9,
+        "county": "Kern County",
+        "plume": {
+          "image_url": "http://127.0.0.1:8000/media/emissions/methane-plumes/2026/08/tan20260809t201007c51s4001-B.png",
+          "bbox": [
+            -119.62297,
+            35.26498,
+            -119.58498,
+            35.29599
+          ],
+          "date": "2026-08-09",
+          "rate": 143.89692112365347,
+          "unc": 80.12009360940068,
+          "rate_text": "144 ± 80 kg/h"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ecw4a",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.67542,
+          35.35846
+        ]
+      },
+      "properties": {
+        "id": "ecw4a",
+        "name": "CH4_1B2_250m_-119.67542_35.35846",
+        "group": "oil-gas",
+        "sector": "Oil & gas",
+        "rate": 20.39822410818765,
+        "unc": 7.630181541018581,
+        "rate_text": "20 ± 8 kg/h",
+        "persistence": 0.15625,
+        "obs": 32,
+        "det": 5,
+        "county": "Kern County",
+        "plume": {
+          "image_url": "http://127.0.0.1:8000/media/emissions/methane-plumes/2026/02/tan20260228t200552c25s4001-C.png",
+          "bbox": [
+            -119.69615,
+            35.34289,
+            -119.65779,
+            35.37417
+          ],
+          "date": "2026-02-28",
+          "rate": 144.9799689212309,
+          "unc": 68.74820722026328,
+          "rate_text": "145 ± 69 kg/h"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "t66kc",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.60756,
+          35.22417
+        ]
+      },
+      "properties": {
+        "id": "t66kc",
+        "name": "CH4_1B2_250m_-119.60756_35.22417",
+        "group": "oil-gas",
+        "sector": "Oil & gas",
+        "rate": 6.8625792383685065,
+        "unc": 2.0449513531682837,
+        "rate_text": "7 ± 2 kg/h",
+        "persistence": 0.015873015873015872,
+        "obs": 63,
+        "det": 1,
+        "county": "Kern County",
+        "plume": {
+          "image_url": "http://127.0.0.1:8000/media/emissions/methane-plumes/2026/08/tan20260802t201038c07s4001-B.png",
+          "bbox": [
+            -119.62803,
+            35.20727,
+            -119.59007,
+            35.23828
+          ],
+          "date": "2026-08-02",
+          "rate": 432.34249201721593,
+          "unc": 128.83193524960188,
+          "rate_text": "432 ± 129 kg/h"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "whey7",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.3355,
+          36.08663
+        ]
+      },
+      "properties": {
+        "id": "whey7",
+        "name": "CH4_4B_250m_-119.33550_36.08663",
+        "group": "livestock",
+        "sector": "Dairies & livestock",
+        "rate": 76.07823939628372,
+        "unc": 26.661674419088175,
+        "rate_text": "76 ± 27 kg/h",
+        "persistence": 0.2777777777777778,
+        "obs": 18,
+        "det": 5,
+        "county": "Tulare County",
+        "plume": {
+          "image_url": "http://127.0.0.1:8000/media/emissions/methane-plumes/2026/04/tan20260416t200112c89s4001-A.png",
+          "bbox": [
+            -119.35264,
+            36.0701,
+            -119.31426,
+            36.10139
+          ],
+          "date": "2026-04-16",
+          "rate": 183.3158694997381,
+          "unc": 76.14101407049657,
+          "rate_text": "183 ± 76 kg/h"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "gfdes",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.44188,
+          35.09877
+        ]
+      },
+      "properties": {
+        "id": "gfdes",
+        "name": "CH4_1B2_250m_-119.44188_35.09877",
+        "group": "oil-gas",
+        "sector": "Oil & gas",
+        "rate": 85.08102196360082,
+        "unc": 10.699283999394803,
+        "rate_text": "85 ± 11 kg/h",
+        "persistence": 0.13333333333333333,
+        "obs": 30,
+        "det": 4,
+        "county": "Kern County",
+        "plume": {
+          "image_url": "http://127.0.0.1:8000/media/emissions/methane-plumes/2026/09/tan20260913t200823c16s4001-A.png",
+          "bbox": [
+            -119.46432,
+            35.0795,
+            -119.42608,
+            35.11052
+          ],
+          "date": "2026-09-13",
+          "rate": 1490.179891119755,
+          "unc": 141.5687939757439,
+          "rate_text": "1,490 ± 142 kg/h"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "g8yes",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.70569,
+          35.60308
+        ]
+      },
+      "properties": {
+        "id": "g8yes",
+        "name": "CH4_1B2_250m_-119.70569_35.60308",
+        "group": "oil-gas",
+        "sector": "Oil & gas",
+        "rate": 76.51578790440436,
+        "unc": 29.478876762259347,
+        "rate_text": "77 ± 29 kg/h",
+        "persistence": 0.3333333333333333,
+        "obs": 27,
+        "det": 9,
+        "county": "Kern County",
+        "plume": {
+          "image_url": "http://127.0.0.1:8000/media/emissions/methane-plumes/2026/06/tan20260603t201251c84s4001-N.png",
+          "bbox": [
+            -119.72549,
+            35.58615,
+            -119.68702,
+            35.61743
+          ],
+          "date": "2026-06-03",
+          "rate": 203.51547320784377,
+          "unc": 93.31886474274452,
+          "rate_text": "204 ± 93 kg/h"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "u5htf",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.74615,
+          35.64916
+        ]
+      },
+      "properties": {
+        "id": "u5htf",
+        "name": "CH4_1B2_250m_-119.74615_35.64916",
+        "group": "oil-gas",
+        "sector": "Oil & gas",
+        "rate": 7.404329737659948,
+        "unc": 3.265499870235035,
+        "rate_text": "7 ± 3 kg/h",
+        "persistence": 0.07142857142857142,
+        "obs": 28,
+        "det": 2,
+        "county": "Kern County",
+        "plume": {
+          "image_url": "http://127.0.0.1:8000/media/emissions/methane-plumes/2026/06/tan20260603t201251c84s4001-Q.png",
+          "bbox": [
+            -119.76518,
+            35.63285,
+            -119.72669,
+            35.66413
+          ],
+          "date": "2026-06-03",
+          "rate": 121.42637579355691,
+          "unc": 82.75418182386709,
+          "rate_text": "121 ± 83 kg/h"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bk8pj",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.05257,
+          35.45698
+        ]
+      },
+      "properties": {
+        "id": "bk8pj",
+        "name": "CH4_1B2_250m_-119.05257_35.45698",
+        "group": "oil-gas",
+        "sector": "Oil & gas",
+        "rate": 117.08996553883419,
+        "unc": 27.01017149480545,
+        "rate_text": "117 ± 27 kg/h",
+        "persistence": 0.3076923076923077,
+        "obs": 39,
+        "det": 12,
+        "county": "Kern County",
+        "plume": {
+          "image_url": "http://127.0.0.1:8000/media/emissions/methane-plumes/2026/06/tan20260608t195456c28s4001-B.png",
+          "bbox": [
+            -119.06726,
+            35.4365,
+            -119.02885,
+            35.46753
+          ],
+          "date": "2026-06-08",
+          "rate": 533.3631736390319,
+          "unc": 100.71801996958224,
+          "rate_text": "533 ± 101 kg/h"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "gxdes",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.37722,
+          35.27426
+        ]
+      },
+      "properties": {
+        "id": "gxdes",
+        "name": "CH4_1B2_250m_-119.37722_35.27426",
+        "group": "oil-gas",
+        "sector": "Oil & gas",
+        "rate": 15.268178315074977,
+        "unc": 6.414532527328653,
+        "rate_text": "15 ± 6 kg/h",
+        "persistence": 0.06060606060606061,
+        "obs": 33,
+        "det": 2,
+        "county": "Kern County",
+        "plume": {
+          "image_url": "http://127.0.0.1:8000/media/emissions/methane-plumes/2026/03/tan20260305t195412c12s4001-C.png",
+          "bbox": [
+            -119.39357,
+            35.25912,
+            -119.35524,
+            35.29014
+          ],
+          "date": "2026-03-05",
+          "rate": 307.8498843974742,
+          "unc": 94.17957340184554,
+          "rate_text": "308 ± 94 kg/h"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "e5x4a",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.56063,
+          35.30385
+        ]
+      },
+      "properties": {
+        "id": "e5x4a",
+        "name": "CH4_1B2_250m_-119.56063_35.30385",
+        "group": "oil-gas",
+        "sector": "Oil & gas",
+        "rate": 29.101894292326435,
+        "unc": 9.15577192944493,
+        "rate_text": "29 ± 9 kg/h",
+        "persistence": 0.08333333333333333,
+        "obs": 36,
+        "det": 3,
+        "county": "Kern County",
+        "plume": {
+          "image_url": "http://127.0.0.1:8000/media/emissions/methane-plumes/2026/06/tan20260610t200611c42s4001-A.png",
+          "bbox": [
+            -119.57921,
+            35.28889,
+            -119.54087,
+            35.3199
+          ],
+          "date": "2026-06-10",
+          "rate": 267.3115200237516,
+          "unc": 68.88627836001749,
+          "rate_text": "267 ± 69 kg/h"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "zskra",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.38364,
+          35.41857
+        ]
+      },
+      "properties": {
+        "id": "zskra",
+        "name": "CH4_4B_250m_-119.38364_35.41857",
+        "group": "livestock",
+        "sector": "Dairies & livestock",
+        "rate": 40.401330885143345,
+        "unc": 15.226845466353467,
+        "rate_text": "40 ± 15 kg/h",
+        "persistence": 0.2,
+        "obs": 10,
+        "det": 2,
+        "county": "Kern County",
+        "plume": {
+          "image_url": "http://127.0.0.1:8000/media/emissions/methane-plumes/2026/03/tan20260305t195412c12s4001-A.png",
+          "bbox": [
+            -119.40008,
+            35.40124,
+            -119.36202,
+            35.43226
+          ],
+          "date": "2026-03-05",
+          "rate": 380.0869456703356,
+          "unc": 138.63341883225954,
+          "rate_text": "380 ± 139 kg/h"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "8uq6a",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.63452,
+          35.32945
+        ]
+      },
+      "properties": {
+        "id": "8uq6a",
+        "name": "CH4_1B2_250m_-119.63452_35.32945",
+        "group": "oil-gas",
+        "sector": "Oil & gas",
+        "rate": 4.200225028926078,
+        "unc": 1.3044434514797687,
+        "rate_text": "4 ± 1 kg/h",
+        "persistence": 0.015625,
+        "obs": 64,
+        "det": 1,
+        "county": "Kern County",
+        "plume": {
+          "image_url": "http://127.0.0.1:8000/media/emissions/methane-plumes/2026/02/tan20260212t194752c57s4001-A.png",
+          "bbox": [
+            -119.65453,
+            35.31189,
+            -119.61619,
+            35.34317
+          ],
+          "date": "2026-02-12",
+          "rate": 268.814401851269,
+          "unc": 83.4843808947052,
+          "rate_text": "269 ± 83 kg/h"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "9jdzm",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -119.40645,
+          35.0881
+        ]
+      },
+      "properties": {
+        "id": "9jdzm",
+        "name": "CH4_1B2_250m_-119.40645_35.08810",
+        "group": "oil-gas",
+        "sector": "Oil & gas",
+        "rate": 5.070636681569339,
+        "unc": 1.7082699063111106,
+        "rate_text": "5 ± 2 kg/h",
+        "persistence": 0.02,
+        "obs": 50,
+        "det": 1,
+        "county": "Kern County",
+        "plume": {
+          "image_url": "http://127.0.0.1:8000/media/emissions/methane-plumes/2026/01/tan20260131t195725c63s4001-B.png",
+          "bbox": [
+            -119.43123,
+            35.07313,
+            -119.39332,
+            35.10442
+          ],
+          "date": "2026-01-31",
+          "rate": 253.53183407846694,
+          "unc": 85.41349531555554,
+          "rate_text": "254 ± 85 kg/h"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "rn27g",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -121.16499,
+          37.6859
+        ]
+      },
+      "properties": {
+        "id": "rn27g",
+        "name": "CH4_4B_250m_-121.16499_37.68590",
+        "group": "livestock",
+        "sector": "Dairies & livestock",
+        "rate": 8.300905244087687,
+        "unc": 3.2794715739784364,
+        "rate_text": "8 ± 3 kg/h",
+        "persistence": 0.05263157894736842,
+        "obs": 19,
+        "det": 1,
+        "county": "Stanislaus County",
+        "plume": {
+          "image_url": "http://127.0.0.1:8000/media/emissions/methane-plumes/2026/08/tan20260804t202257c52s4001-B.png",
+          "bbox": [
+            -121.18371,
+            37.66998,
+            -121.14417,
+            37.70101
+          ],
+          "date": "2026-08-04",
+          "rate": 157.71719963766606,
+          "unc": 62.30995990559029,
+          "rate_text": "158 ± 62 kg/h"
+        }
+      }
+    }
+  ]
+}

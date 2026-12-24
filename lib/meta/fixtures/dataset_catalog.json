@@ -1508,10 +1508,27 @@
           "point",
           "region"
         ],
-        "meta_url": "",
+        "meta_url": "/api/2.0/emissions/meta/",
         "places_url": "",
         "monitor_types": null,
         "entry_types": [
+          {
+            "id": "facility-pm25",
+            "label": "PM2.5 (facilities)",
+            "kind": "other",
+            "units": "tons/yr",
+            "resolutions": [
+              "year"
+            ],
+            "aggregate": null,
+            "display": {
+              "precision": 1,
+              "chart": "bar",
+              "y_min": 0,
+              "format": null
+            },
+            "retired": null
+          },
           {
             "id": "facility-nox",
             "label": "NOx (facilities)",
